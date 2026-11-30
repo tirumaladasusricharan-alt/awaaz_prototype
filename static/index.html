@@ -1256,7 +1256,12 @@
 
       flowState = data.state;
       currentStep = data.step;
+      baseTranscript = '';
       document.getElementById('transcriptInput').value = '';
+      if (isListening && recognition) {
+        // Reset recognition buffer for the new step while keeping continuous mic active
+        recognition.abort();
+      }
       renderStepBar();
       renderLiveState();
       speakPrompt();

@@ -158,18 +158,18 @@ def get_ai_mode() -> str:
 def extract_name(text: str) -> str:
     """Extract worker name from Hinglish, Telugu, or English self-introduction."""
     patterns = [
-        r"(?:mera naam|my name is|i am|main|naam|naa peru|na peru|peru)\s+([A-Za-z][A-Za-z\s]{1,28}?)(?:\s+(?:hai|hoon|hu|from|se|ka|and|mariyu|nenu|,|\.)|$)",
+        r"(?:mera naam|my name is|i am|main|naam|naa peru|na peru|peru)\s+([A-Za-z][A-Za-z\s]{1,24}?)(?:\s+(?:i\s+am|i'm|hai|hoon|hu|from|se|ka|and|mariyu|nenu|worker|,|\.)|$)",
         r"^([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s*(?:,|-|$)",
     ]
     for pat in patterns:
         m = re.search(pat, text, flags=re.IGNORECASE)
         if m:
             candidate = " ".join(m.group(1).strip().split()[:3])
-            stop = {"kaam", "mistri", "mestri", "plumber", "electrician", "saal", "years", "pani"}
+            stop = {"i", "am", "im", "worker", "kaam", "mistri", "mestri", "plumber", "electrician", "saal", "years", "pani"}
             words = [w for w in candidate.split() if w.lower() not in stop]
             if words:
                 return " ".join(w.capitalize() for w in words)
-    return "Bharat Worker"
+    return "Worker"
 
 
 def extract_trade(text: str) -> Tuple[str, List[str], float]:
