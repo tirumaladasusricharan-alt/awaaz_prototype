@@ -40,6 +40,7 @@ class OnboardStepRequest(BaseModel):
     step: int = Field(..., ge=1, le=5)
     transcript: str = Field(..., min_length=1)
     state: Dict[str, Any] = Field(default_factory=dict)
+    language: str = "hi"
     simulate_noise: bool = False
     simulate_low_confidence: bool = False
 
@@ -88,6 +89,7 @@ def onboard_step(payload: OnboardStepRequest) -> Dict[str, Any]:
         step=payload.step,
         transcript=payload.transcript,
         state=payload.state,
+        language=payload.language,
         simulate_noise=payload.simulate_noise,
         simulate_low_confidence=payload.simulate_low_confidence,
     )
