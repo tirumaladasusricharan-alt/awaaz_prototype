@@ -13,9 +13,9 @@ TRADE_CATALOG: Dict[str, Dict[str, Any]] = {
         "skills": ["Tile Fitting", "Italian Marble", "Flooring", "Waterproofing"],
         "qa": "Kitchen counter ke tile mein chemical lagate hain ya normal cement?",
         "qa_by_lang": {
-            "hi": "Kitchen counter ke tile mein chemical lagate hain ya normal cement?",
+            "hi": "रसोई के काउंटर पर टाइल लगाने में केमिकल लगाते हैं या सामान्य सीमेंट?",
             "en": "For a kitchen counter tile installation, do you use chemical adhesive or standard cement?",
-            "te": "Kitchen counter tile vesetappudu chemical adhesive vadatara leda normal cement vadatara?",
+            "te": "కిచెన్ కౌంటర్ టైల్ వేసేటప్పుడు కెమికల్ అడెసివ్ వాడతారా లేదా సాధారణ సిమెంట్ వాడతారా?",
         },
         "qa_keywords": ["chemical", "epoxy", "adhesive", "cement", "grout", "araldite", "gum"],
     },
@@ -24,9 +24,9 @@ TRADE_CATALOG: Dict[str, Dict[str, Any]] = {
         "skills": ["Pipe Fitting", "Leak Repair", "Sanitaryware", "Water Tank Setup"],
         "qa": "Agar concealed pipe mein leak ho toh pehle pressure check karte hain ya wall todte hain?",
         "qa_by_lang": {
-            "hi": "Agar concealed pipe mein leak ho toh pehle pressure check karte hain ya wall todte hain?",
+            "hi": "अगर दीवार के अंदर के पाइप में लीक हो तो पहले प्रेशर जांच करते हैं या दीवार तोड़ते हैं?",
             "en": "If there is a leak in a concealed pipe, do you run a pressure check first or break the wall?",
-            "te": "Concealed pipe lo leak unte mundu pressure check chestara leda wall pagalakottatara?",
+            "te": "గోడ లోపలి పైపులో లీక్ ఉంటే ముందుగా ప్రెషర్ చెక్ చేస్తారా లేదా గోడ పగలగొడతారా?",
         },
         "qa_keywords": ["pressure", "check", "valve", "meter", "test", "band", "mundu"],
     },
@@ -35,9 +35,9 @@ TRADE_CATALOG: Dict[str, Dict[str, Any]] = {
         "skills": ["MCB Panel", "House Wiring", "Inverter Setup", "Earthing Check"],
         "qa": "Short circuit se bachne ke liye ghar mein kaunsa breaker lagate hain?",
         "qa_by_lang": {
-            "hi": "Short circuit se bachne ke liye ghar mein kaunsa breaker lagate hain?",
+            "hi": "शॉर्ट सर्किट से बचने के लिए घर में कौन सा ब्रेकर लगाते हैं?",
             "en": "Which circuit breaker do you install in a home to protect against short circuits?",
-            "te": "Intlo short circuit nundi rakshinchataniki ye circuit breaker pedataru?",
+            "te": "ఇంట్లో షార్ట్ సర్క్యూట్ నుండి రక్షించడానికి ఏ సర్క్యూట్ బ్రేకర్ పెడతారు?",
         },
         "qa_keywords": ["mcb", "rccb", "elcb", "breaker", "earthing", "fuse"],
     },
@@ -46,9 +46,9 @@ TRADE_CATALOG: Dict[str, Dict[str, Any]] = {
         "skills": ["Modular Kitchen", "Door Fitting", "Woodwork", "Polishing"],
         "qa": "Kitchen cabinet ke liye normal ply lagate hain ya waterproof BWR ply?",
         "qa_by_lang": {
-            "hi": "Kitchen cabinet ke liye normal ply lagate hain ya waterproof BWR ply?",
+            "hi": "रसोई की अलमारी के लिए सामान्य प्लाई लगाते हैं या वाटरप्रूफ बीडब्ल्यूआर प्लाई?",
             "en": "For kitchen cabinets, do you use standard plywood or waterproof BWR plywood?",
-            "te": "Kitchen cabinet kosam normal plywood vadatara leda waterproof BWR plywood vadatara?",
+            "te": "కిచెన్ క్యాబినెట్ కోసం సాధారణ ప్లైవుడ్ వాడతారా లేదా వాటర్‌ప్రూఫ్ BWR ప్లైవుడ్ వాడతారా?",
         },
         "qa_keywords": ["bwr", "waterproof", "marine", "hdhmr", "ply", "plywood"],
     },
@@ -57,9 +57,9 @@ TRADE_CATALOG: Dict[str, Dict[str, Any]] = {
         "skills": ["North Indian Meals", "Tiffin Service", "Hygiene Prep", "Diet Cooking"],
         "qa": "Dal tadka aur sabzi mein hygiene aur oil control kaise rakhte hain?",
         "qa_by_lang": {
-            "hi": "Dal tadka aur sabzi mein hygiene aur oil control kaise rakhte hain?",
+            "hi": "दाल और सब्ज़ी बनाते समय सफ़ाई और तेल का ध्यान कैसे रखते हैं?",
             "en": "How do you maintain hygiene and oil control when preparing daily meals?",
-            "te": "Roju vanta chesetappudu hygiene mariyu oil control ela maintain chestaru?",
+            "te": "రోజూ వంట చేసేటప్పుడు శుభ్రత మరియు నూనె నియంత్రణ ఎలా పాటిస్తారు?",
         },
         "qa_keywords": ["fresh", "dhokar", "kam", "tel", "saaf", "hygiene", "clean", "less", "takkuva", "subhram"],
     },
@@ -68,9 +68,9 @@ TRADE_CATALOG: Dict[str, Dict[str, Any]] = {
         "skills": ["Wall Putty", "Primer & Emulsion", "Waterproof Coat", "Wood Polish"],
         "qa": "Nayi deewar par paint se pehle putty aur primer kaunsa sequence hota hai?",
         "qa_by_lang": {
-            "hi": "Nayi deewar par paint se pehle putty aur primer kaunsa sequence hota hai?",
+            "hi": "नई दीवार पर पेंट करने से पहले पुट्टी और प्राइमर किस क्रम में लगाते हैं?",
             "en": "On a new wall, what is the proper sequence for putty, sanding, and primer before painting?",
-            "te": "Kotta goda meeda paint veyadaniki mundu putty mariyu primer ye order lo vestaru?",
+            "te": "కొత్త గోడపై పెయింట్ వేయడానికి ముందు పుట్టీ మరియు ప్రైమర్ ఏ క్రమంలో వేస్తారు?",
         },
         "qa_keywords": ["putty", "primer", "sandpaper", "regmaal", "coat", "pehle", "first", "mundu"],
     },
@@ -94,7 +94,14 @@ STEP_PROMPTS = [
 ]
 
 STEP_PROMPTS_BY_LANG: Dict[str, List[Any]] = {
-    "hi": STEP_PROMPTS,
+    "hi": [
+        "नमस्ते! मैं आवाज़ हूँ। आपका नाम और आप क्या काम करते हैं?",
+        "बहुत बढ़िया! आपको इस काम का कितने साल का अनुभव है और किन शहरों में काम किया है?",
+        "अभी हाल में आपने सबसे अच्छा काम किस घर, दुकान या बिल्डिंग में किया?",
+        "पिछली बार आपने किस मालिक या ठेकेदार के साथ काम किया, उनका नाम बता सकते हैं?",
+        None,
+        "धन्यवाद! आपका वेरिफाइड आवाज़ वर्क कार्ड तैयार है।",
+    ],
     "en": [
         "Hello! I am Awaaz. Please tell me your name and what kind of work you do.",
         "Great! How many years have you been doing this work, and in which cities?",
@@ -104,12 +111,12 @@ STEP_PROMPTS_BY_LANG: Dict[str, List[Any]] = {
         "Thank you! Your verified Awaaz Work Card is now ready.",
     ],
     "te": [
-        "Namaskaram! Nenu Awaaz. Mee peru mariyu meeru chese pani gurinchi cheppandi.",
-        "Chala manchidi! Meeku ee panilo enni samvatsarala anubhavam undi mariyu ye oollalo pani chesaru?",
-        "Meeru ee madhya manchi pani ekkada chesaru—oka illu, shop leda building lo?",
-        "Meeru chivariga ye yajamani leda mestri daggara pani chesaru, vaari peru cheppandi?",
+        "నమస్కారం! నేను అవాజ్. మీ పేరు మరియు మీరు చేసే పని గురించి చెప్పండి.",
+        "చాలా మంచిది! మీకు ఈ పనిలో ఎన్ని సంవత్సరాల అనుభవం ఉంది మరియు ఏ నగరాల్లో పని చేశారు?",
+        "మీరు ఈ మధ్య మంచి పని ఎక్కడ చేశారు—ఒక ఇల్లు, షాప్ లేదా బిల్డింగ్‌లో?",
+        "మీరు చివరిగా ఏ యజమాని లేదా మేస్త్రి దగ్గర పని చేశారు, వారి పేరు చెప్పగలరా?",
         None,
-        "Dhanyavaadalu! Mee verified Awaaz Work Card siddhamga undi.",
+        "ధన్యవాదాలు! మీ వెరిఫైడ్ అవాజ్ వర్క్ కార్డ్ సిద్ధంగా ఉంది.",
     ],
 }
 
@@ -230,9 +237,9 @@ def process_onboarding_step(
 
     if simulate_noise:
         noise_prompts = {
-            "hi": "Bhaiya peeche aawaz thodi zyada hai. Phone thoda paas laakar dobara boliye.",
+            "hi": "पीछे आवाज़ थोड़ी ज़्यादा है। कृपया फ़ोन पास लाकर दोबारा बोलें।",
             "en": "Background noise is high. Please hold the phone closer and repeat your answer.",
-            "te": "Venaka shabdam ekkuvaga undi. Dayachesi phone daggara petti malli cheppandi.",
+            "te": "వెనుక శబ్దం ఎక్కువగా ఉంది. దయచేసి ఫోన్ దగ్గర పెట్టి మళ్ళీ చెప్పండి.",
         }
         return {
             "status": "retry",
@@ -247,9 +254,9 @@ def process_onboarding_step(
     if simulate_low_confidence:
         trade_guess = state.get("primary_trade") or "Tile & Marble Mason"
         confirm_prompts = {
-            "hi": f"Mujhe laga aapne {trade_guess} kaha, kya maine sahi samjha ya kuch aur kaam hai?",
+            "hi": f"मुझे लगा आपने {trade_guess} कहा, क्या मैंने सही समझा या कोई और काम है?",
             "en": f"I heard your trade as {trade_guess}. Is that correct, or do you do different work?",
-            "te": f"Meeru {trade_guess} ani cheppinattu vinipinchindi. Idi sariyenena leda vere pani chestara?",
+            "te": f"మీరు {trade_guess} అని చెప్పినట్లు వినిపించింది. ఇది సరైనదేనా లేదా వేరే పని చేస్తారా?",
         }
         return {
             "status": "confirm",
@@ -286,16 +293,16 @@ def process_onboarding_step(
         updated["reference_contact"] = transcript.strip()
         trade = updated.get("primary_trade", "Tile & Marble Mason")
         default_qa = {
-            "hi": "Apne kaam mein quality aur safety kaise ensure karte hain?",
+            "hi": "अपने काम में गुणवत्ता और सुरक्षा का ध्यान कैसे रखते हैं?",
             "en": "How do you ensure quality and safety in your daily work?",
-            "te": "Mee panilo quality mariyu safety ela maintain chestaru?",
+            "te": "మీ పనిలో నాణ్యత మరియు భద్రత ఎలా పాటిస్తారు?",
         }[lang]
         qa_q = TRADE_CATALOG.get(trade, {}).get("qa_by_lang", {}).get(lang, default_qa)
         updated["qa_question"] = qa_q
         qa_prefix = {
-            "hi": "Ek aakhri technical sawaal:",
+            "hi": "एक आखिरी तकनीकी सवाल:",
             "en": "One final technical verification question:",
-            "te": "Chivari technical verification prashna:",
+            "te": "చివరి సాంకేతిక ప్రశ్న:",
         }[lang]
         next_prompt = f"{qa_prefix} {qa_q}"
         next_step = 5
@@ -317,9 +324,9 @@ def process_onboarding_step(
         updated["trust_score"] = min(98, base_score)
         worker_name = updated.get("full_name", "Worker")
         done_prompts = {
-            "hi": f"{worker_name}, aapka verified Awaaz Work Card ban gaya hai!",
+            "hi": f"{worker_name}, आपका वेरिफाइड आवाज़ वर्क कार्ड बन गया है!",
             "en": f"{worker_name}, your verified Awaaz Work Card has been created.",
-            "te": f"{worker_name}, mee verified Awaaz Work Card tayaraindi.",
+            "te": f"{worker_name}, మీ వెరిఫైడ్ అవాజ్ వర్క్ కార్డ్ సిద్ధమైంది.",
         }
         next_prompt = done_prompts[lang]
         next_step = 6

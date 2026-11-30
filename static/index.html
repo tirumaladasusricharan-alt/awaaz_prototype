@@ -687,8 +687,8 @@
           <textarea id="transcriptInput" rows="3" placeholder="Spoken response transcript appears here..."></textarea>
 
           <div class="btn-row">
+            <button class="btn secondary" id="backBtn" type="button" onclick="prevStep()" disabled data-i18n="btnBack">Back</button>
             <button class="btn" id="sendBtn" onclick="submitStep()" data-i18n="btnSubmit">Submit Step</button>
-            <button class="btn secondary" onclick="resetFlow()" data-i18n="btnReset">Reset</button>
           </div>
 
           <div class="sim-row">
@@ -741,8 +741,9 @@
           <div id="generatedResumeBox" style="display:none; margin-top: 14px; padding: 14px; border: 1px solid var(--accent-border); background: var(--accent-soft); border-radius: 10px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
               <strong style="color:var(--accent); font-size:0.92rem;">Generated Worker Resume Ready</strong>
-              <div style="display:flex; gap:6px;">
-                <button class="btn sm" type="button" onclick="printSingleResume()">Print / Save PDF</button>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <a class="btn sm" id="downloadResumePdfLink" href="#" download style="text-decoration:none;">Download Resume PDF</a>
+                <button class="btn sm secondary" type="button" onclick="printSingleResume()">Print</button>
                 <button class="btn sm secondary" type="button" onclick="switchTab('cards', document.querySelectorAll('.tab-btn')[1])">View All Cards</button>
               </div>
             </div>
@@ -820,6 +821,7 @@
         tabCards: '2. Verified Work Cards',
         tabJobs: '3. Smart Job Matching',
         onboardTitle: '6-Step Voice Verification Interview',
+        btnBack: 'Back',
         btnSubmit: 'Submit Step',
         btnReplay: 'Replay',
         btnReset: 'Reset',
@@ -843,69 +845,69 @@
         ]
       },
       hi: {
-        appTitle: 'Awaaz — Voice-First Work Identity',
-        appSubtitle: 'Boli gayi kaam ki jaankari ko verified digital work card mein badlein',
-        kpiWorkers: 'Verified Worker Cards',
-        kpiJobs: 'Active Local Jobs',
-        kpiLang: 'Active Voice Language',
-        langLabel: 'Hindi (hi-IN)',
-        tabOnboard: '1. Voice Onboarding',
-        tabCards: '2. Verified Work Cards',
-        tabJobs: '3. Smart Job Matching',
-        onboardTitle: '6-Step Voice Verification Interview',
-        btnSubmit: 'Submit Step',
-        btnReplay: 'Replay',
-        btnReset: 'Reset',
-        simNoise: 'Simulate Background Noise',
-        simLowConf: 'Simulate Low-Confidence Accent',
-        presetsTitle: 'Quick-Test Demo Presets (Localized):',
-        identityTitle: 'Live Extracted Work Identity',
-        identitySub: 'Boli gayi baaton se real time mein nikali gayi jaankari:',
-        cardsTitle: 'Verified Worker Directory',
-        reviewTitle: 'Add Employer Verification Review',
-        jobsTitle: 'Smart Local Job Matching',
+        appTitle: 'आवाज़ — बोलकर बनाएं कार्य पहचान',
+        appSubtitle: 'बोली गई काम की जानकारी को वेरिफाइड डिजिटल वर्क कार्ड में बदलें',
+        kpiWorkers: 'वेरिफाइड वर्कर कार्ड',
+        kpiJobs: 'उपलब्ध स्थानीय काम',
+        kpiLang: 'चयनित भाषा',
+        langLabel: 'हिंदी (hi-IN)',
+        tabOnboard: '1. वॉइस ऑनबोर्डिंग',
+        tabCards: '2. वेरिफाइड वर्क कार्ड',
+        tabJobs: '3. स्मार्ट जॉब मैचिंग',
+        onboardTitle: '6-चरण वॉइस वेरिफिकेशन इंटरव्यू',
+        btnBack: 'पीछे',
+        btnSubmit: 'आगे बढ़ें',
+        btnReplay: 'दोबारा सुनें',
+        simNoise: 'बैकग्राउंड शोर टेस्ट करें',
+        simLowConf: 'कम स्पष्ट आवाज़ टेस्ट करें',
+        presetsTitle: 'त्वरित डेमो प्रीसेट:',
+        identityTitle: 'लाइव कार्य पहचान',
+        identitySub: 'आपकी बातों से तुरंत निकाली गई जानकारी:',
+        cardsTitle: 'वेरिफाइड वर्कर डायरेक्टरी',
+        reviewTitle: 'नियोक्ता समीक्षा जोड़ें',
+        jobsTitle: 'स्मार्ट स्थानीय जॉब मैचिंग',
         speechLang: 'hi-IN',
-        initialPrompt: 'Namaste! Main Awaaz hoon. Aapka naam aur aap kya kaam karte hain?',
-        micIdle: 'Hindi mein bolne ke liye mic dabayein, ya neeche preset chunein',
-        steps: ['Naam & Kaam', 'Experience', 'Haal Ka Kaam', 'Reference', 'Skill Check', 'Card Ready'],
+        initialPrompt: 'नमस्ते! मैं आवाज़ हूँ। आपका नाम और आप क्या काम करते हैं?',
+        micIdle: 'हिंदी में बोलने के लिए माइक दबाएं',
+        steps: ['नाम और काम', 'अनुभव', 'हाल का काम', 'रेफरेंस', 'कौशल जांच', 'कार्ड तैयार'],
         stepPrompts: [
-          'Namaste! Main Awaaz hoon. Aapka naam aur aap kya kaam karte hain?',
-          'Bahut badiya! Aapko is kaam ka kitne saal ka experience hai aur kin shehron mein kaam kiya hai?',
-          'Abhi haal mein aapne sabse achha kaam kis ghar, dukaan ya building mein kiya?',
-          'Pichhli baar aapne kis maalik ya thekedaar ke saath kaam kiya, unka naam bata sakte hain?'
+          'नमस्ते! मैं आवाज़ हूँ। आपका नाम और आप क्या काम करते हैं?',
+          'बहुत बढ़िया! आपको इस काम का कितने साल का अनुभव है और किन शहरों में काम किया है?',
+          'अभी हाल में आपने सबसे अच्छा काम किस घर, दुकान या बिल्डिंग में किया?',
+          'पिछली बार आपने किस मालिक या ठेकेदार के साथ काम किया, उनका नाम बता सकते हैं?'
         ]
       },
       te: {
-        appTitle: 'Awaaz — Voice-First Work Identity',
-        appSubtitle: 'Meeru cheppina pani anubhavanni verified digital work card ga marchandi',
-        kpiWorkers: 'Verified Worker Cards',
-        kpiJobs: 'Active Local Jobs',
-        kpiLang: 'Active Voice Language',
-        langLabel: 'Telugu (te-IN)',
-        tabOnboard: '1. Voice Onboarding',
-        tabCards: '2. Verified Work Cards',
-        tabJobs: '3. Smart Job Matching',
-        onboardTitle: '6-Step Voice Verification Interview',
-        btnSubmit: 'Submit Step',
-        btnReplay: 'Replay',
-        btnReset: 'Reset',
-        simNoise: 'Simulate Background Noise',
-        simLowConf: 'Simulate Low-Confidence Accent',
-        presetsTitle: 'Quick-Test Demo Presets (Localized):',
-        identityTitle: 'Live Extracted Work Identity',
-        identitySub: 'Meeru cheppina matala nundi real time lo teesina vivaralu:',
-        cardsTitle: 'Verified Worker Directory',
-        reviewTitle: 'Add Employer Verification Review',
-        jobsTitle: 'Smart Local Job Matching',
+        appTitle: 'అవాజ్ — మాట ద్వారా పని గుర్తింపు',
+        appSubtitle: 'మీరు చెప్పిన పని అనుభవాన్ని వెరిఫైడ్ డిజిటల్ వర్క్ కార్డ్‌గా మార్చండి',
+        kpiWorkers: 'వెరిఫైడ్ వర్కర్ కార్డులు',
+        kpiJobs: 'స్థానిక ఉద్యోగాలు',
+        kpiLang: 'ఎంచుకున్న భాష',
+        langLabel: 'తెలుగు (te-IN)',
+        tabOnboard: '1. వాయిస్ ఆన్‌బోర్డింగ్',
+        tabCards: '2. వెరిఫైడ్ వర్క్ కార్డులు',
+        tabJobs: '3. స్మార్ట్ జాబ్ మ్యాచింగ్',
+        onboardTitle: '6-దశల వాయిస్ వెరిఫికేషన్ ఇంటర్వ్యూ',
+        btnBack: 'వెనక్కి',
+        btnSubmit: 'ముందుకు',
+        btnReplay: 'మళ్ళీ వినండి',
+        simNoise: 'బ్యాక్‌గ్రౌండ్ శబ్దం పరీక్షించండి',
+        simLowConf: 'తక్కువ స్పష్టత పరీక్షించండి',
+        presetsTitle: 'త్వరిత డెమో ప్రీసెట్లు:',
+        identityTitle: 'లైవ్ పని గుర్తింపు',
+        identitySub: 'మీ మాటల నుండి వెంటనే సేకరించిన వివరాలు:',
+        cardsTitle: 'వెరిఫైడ్ వర్కర్ డైరెక్టరీ',
+        reviewTitle: 'యజమాని సమీక్షను జోడించండి',
+        jobsTitle: 'స్మార్ట్ లోకల్ జాబ్ మ్యాచింగ్',
         speechLang: 'te-IN',
-        initialPrompt: 'Namaskaram! Nenu Awaaz. Mee peru mariyu meeru chese pani gurinchi cheppandi.',
-        micIdle: 'Telugu lo matladataniki mic nokkandi, leda kindha preset vadandi',
-        steps: ['Peru & Pani', 'Anubhavam', 'Recent Pani', 'Reference', 'Skill Check', 'Card Ready'],
+        initialPrompt: 'నమస్కారం! నేను అవాజ్. మీ పేరు మరియు మీరు చేసే పని గురించి చెప్పండి.',
+        micIdle: 'తెలుగులో మాట్లాడటానికి మైక్ నొక్కండి',
+        steps: ['పేరు & పని', 'అనుభవం', 'తాజా పని', 'రిఫరెన్స్', 'నైపుణ్య పరీక్ష', 'కార్డ్ సిద్ధం'],
         stepPrompts: [
-          'Namaskaram! Nenu Awaaz. Mee peru mariyu meeru chese pani gurinchi cheppandi.',
-          'Chala manchidi! Meeku ee panilo enni samvatsarala anubhavam undi mariyu ye oollalo pani chesaru?',
-          'Meeru ee madhya manchi pani ekkada chesaru—oka illu, shop leda building lo?',
-          'Meeru chivariga ye yajamani leda mestri daggara pani chesaru, vaari peru cheppandi?'
+          'నమస్కారం! నేను అవాజ్. మీ పేరు మరియు మీరు చేసే పని గురించి చెప్పండి.',
+          'చాలా మంచిది! మీకు ఈ పనిలో ఎన్ని సంవత్సరాల అనుభవం ఉంది మరియు ఏ నగరాల్లో పని చేశారు?',
+          'మీరు ఈ మధ్య మంచి పని ఎక్కడ చేశారు—ఒక ఇల్లు, షాప్ లేదా బిల్డింగ్‌లో?',
+          'మీరు చివరిగా ఏ యజమాని లేదా మేస్త్రి దగ్గర పని చేశారు, వారి పేరు చెప్పగలరా?'
         ]
       }
     };
@@ -964,6 +966,7 @@
     let currentLang = 'en';
     let currentStep = 1;
     let flowState = {};
+    let historyStack = [];
     let autoSpeak = true;
     let isListening = false;
     let recognition = null;
@@ -1001,6 +1004,14 @@
       document.getElementById('micStatus').textContent = dict.micIdle;
       if (currentStep >= 1 && currentStep <= 4 && dict.stepPrompts[currentStep - 1]) {
         document.getElementById('assistantPrompt').textContent = dict.stepPrompts[currentStep - 1];
+      } else if (currentStep === 6) {
+        const wName = flowState.full_name || 'Worker';
+        const doneMap = {
+          en: `${wName}, your verified Awaaz Work Card has been created.`,
+          hi: `${wName}, आपका वेरिफाइड आवाज़ वर्क कार्ड बन गया है!`,
+          te: `${wName}, మీ వెరిఫైడ్ అవాజ్ వర్క్ కార్డ్ సిద్ధమైంది.`
+        };
+        document.getElementById('assistantPrompt').textContent = doneMap[lang] || doneMap.en;
       }
       renderStepBar();
       speakPrompt();
@@ -1016,12 +1027,40 @@
       }
     }
 
-    function speakPrompt(force = false) {
+    let currentAudio = null;
+
+    async function speakPrompt(force = false) {
       if (!force && !autoSpeak) return;
-      if (!('speechSynthesis' in window)) return;
       const text = document.getElementById('assistantPrompt').textContent.trim();
       if (!text) return;
 
+      const statusEl = document.getElementById('ttsStatusLabel');
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      statusEl.textContent = 'Speaking...';
+      try {
+        const url = `/api/tts?lang=${encodeURIComponent(currentLang)}&text=${encodeURIComponent(text)}`;
+        const audio = new Audio(url);
+        currentAudio = audio;
+        audio.onended = () => { statusEl.textContent = 'Ready'; };
+        audio.onerror = () => fallbackBrowserSpeak(text, statusEl);
+        await audio.play();
+      } catch (_) {
+        fallbackBrowserSpeak(text, statusEl);
+      }
+    }
+
+    function fallbackBrowserSpeak(text, statusEl) {
+      if (!('speechSynthesis' in window)) {
+        statusEl.textContent = 'Ready';
+        return;
+      }
       loadVoices();
       const targetLang = I18N[currentLang].speechLang;
       const prefix = targetLang.split('-')[0].toLowerCase();
@@ -1034,13 +1073,9 @@
       if (preferred) u.voice = preferred;
       u.lang = preferred ? preferred.lang : targetLang;
       u.rate = 0.95;
-
-      const statusEl = document.getElementById('ttsStatusLabel');
       u.onstart = () => { statusEl.textContent = 'Speaking...'; };
       u.onend = () => { statusEl.textContent = 'Ready'; };
       u.onerror = () => { statusEl.textContent = 'Ready'; };
-
-      window.speechSynthesis.cancel();
       window.speechSynthesis.speak(u);
     }
 
@@ -1084,6 +1119,8 @@
     function resetFlow() {
       currentStep = 1;
       flowState = {};
+      historyStack = [];
+      document.getElementById('backBtn').disabled = true;
       document.getElementById('assistantPrompt').textContent = I18N[currentLang].initialPrompt;
       document.getElementById('transcriptInput').value = '';
       document.getElementById('confidenceBadge').textContent = 'Waiting for input';
@@ -1115,6 +1152,24 @@
       }
     }
 
+    function prevStep() {
+      if (!historyStack.length) return;
+      const prev = historyStack.pop();
+      currentStep = prev.step;
+      flowState = prev.state;
+      const dict = I18N[currentLang];
+      const promptText = (currentStep >= 1 && currentStep <= 4 && dict.stepPrompts[currentStep - 1])
+        ? dict.stepPrompts[currentStep - 1]
+        : prev.prompt;
+      document.getElementById('assistantPrompt').textContent = promptText;
+      document.getElementById('transcriptInput').value = prev.transcript || '';
+      document.getElementById('backBtn').disabled = historyStack.length === 0;
+      document.getElementById('generatedResumeBox').style.display = 'none';
+      renderStepBar();
+      renderLiveState();
+      speakPrompt();
+    }
+
     async function submitStep() {
       const transcript = document.getElementById('transcriptInput').value.trim();
       if (!transcript || currentStep > 5) return;
@@ -1141,6 +1196,14 @@
         speakPrompt();
         return;
       }
+
+      historyStack.push({
+        step: currentStep,
+        state: JSON.parse(JSON.stringify(flowState)),
+        prompt: document.getElementById('assistantPrompt').textContent,
+        transcript
+      });
+      document.getElementById('backBtn').disabled = false;
 
       flowState = data.state;
       currentStep = data.step;
@@ -1196,7 +1259,12 @@
     function renderGeneratedResume(w) {
       const box = document.getElementById('generatedResumeBox');
       const body = document.getElementById('generatedResumeBody');
+      const pdfLink = document.getElementById('downloadResumePdfLink');
       if (!w || !w.full_name) return;
+      if (pdfLink && w.id) {
+        pdfLink.href = `/api/workers/${w.id}/resume.pdf`;
+        pdfLink.setAttribute('download', `${w.full_name.replace(/\s+/g, '_')}_Awaaz_Resume.pdf`);
+      }
       body.innerHTML = `
         <div><strong>Name:</strong> ${w.full_name}</div>
         <div><strong>Trade:</strong> ${w.primary_trade || 'Skilled Tradesperson'} (${w.experience_years || 3} yrs)</div>
@@ -1290,6 +1358,7 @@
             </div>
           ` : ''}
           <div class="btn-row no-print">
+            <a class="btn sm" href="/api/workers/${w.id}/resume.pdf" download="${w.full_name.replace(/\s+/g, '_')}_Awaaz_Resume.pdf" style="text-decoration:none;">Download Resume PDF</a>
             <button class="btn sm secondary" onclick="copyShareSummary(${w.id})">Copy Card Summary</button>
           </div>
         </div>

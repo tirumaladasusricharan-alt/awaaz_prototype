@@ -7,9 +7,11 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+import edge_tts
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
+from fpdf import FPDF
 from pydantic import BaseModel, Field
 
 from app.db import get_connection, init_db, row_to_worker
@@ -80,6 +82,35 @@ def health_check() -> Dict[str, Any]:
         "ai_mode": get_ai_mode(),
         "workers_seeded": worker_count,
     }
+
+
+NEURAL_VOICES = {
+    "en": "en-IN-NeerjaNeural",
+    "hi": "hi-IN-SwaraNeural",
+    "te": "te-IN-ShrutiNeural",
+}
+
+
+@app.get("/api/tts")
+async def synthesize_speech(
+    text: str = Query(..., min_length=1, max_length=600),
+    lang: str = Query("en"),
+) -> Response:
+    """Synthesize natural human-sounding neural speech for English, Hindi, or Telugu."""
+    voice = NEURAL_VOICES.get((lang or "en").lower(), "en-IN-NeerjaNeural")
+    try:
+        communicate = edge_tts.Communicate(text, voice)
+        audio_chunks: List[bytes] = []
+        async for chunk in communicate.stream():
+            if chunk["type"] == "audio":
+                audio_chunks.append(chunk["data"])
+        if not audio_chunks:
+            raise HTTPException(status_code=502, detail="No audio generated")
+        return Response(content=b"".join(audio_chunks), media_type="audio/mpeg")
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"TTS synthesis unavailable: {exc}")
 
 
 @app.post("/api/onboard")
@@ -168,6 +199,89 @@ def get_worker(worker_id: int) -> Dict[str, Any]:
     finally:
         conn.close()
     return {"worker": row_to_worker(row, reviews)}
+
+
+def _safe_pdf_text(text: Any) -> str:
+    """Convert arbitrary text into latin-1 safe ASCII/Latin text for standard PDF fonts."""
+    return str(text or "").encode("latin-1", errors="replace").decode("latin-1")
+
+
+@app.get("/api/workers/{worker_id}/resume.pdf")
+def download_worker_resume_pdf(worker_id: int) -> Response:
+    """Generate and return a downloadable PDF resume for a verified worker."""
+    conn = get_connection()
+    try:
+        row = conn.execute("SELECT * FROM workers WHERE id = ?", (worker_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Worker not found")
+        reviews = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM reviews WHERE worker_id = ? ORDER BY id DESC", (worker_id,)
+            ).fetchall()
+        ]
+    finally:
+        conn.close()
+
+    w = row_to_worker(row, reviews)
+    pdf = FPDF()
+    pdf.set_auto_page_break(auto=True, margin=15)
+    pdf.add_page()
+
+    # Header banner
+    pdf.set_fill_color(29, 78, 216)
+    pdf.rect(0, 0, 210, 32, "F")
+    pdf.set_text_color(255, 255, 255)
+    pdf.set_font("Helvetica", "B", 18)
+    pdf.set_xy(14, 8)
+    pdf.cell(0, 8, _safe_pdf_text(w["full_name"]), ln=True)
+    pdf.set_font("Helvetica", "", 11)
+    pdf.set_x(14)
+    pdf.cell(
+        0,
+        6,
+        _safe_pdf_text(
+            f"{w['primary_trade']}  |  {w['experience_years']} Years Experience  |  Trust Score: {w['trust_score']}/100"
+        ),
+        ln=True,
+    )
+
+    pdf.set_y(40)
+    pdf.set_text_color(15, 23, 42)
+
+    def section(title: str, body: str) -> None:
+        pdf.set_font("Helvetica", "B", 11)
+        pdf.set_text_color(29, 78, 216)
+        pdf.cell(0, 7, _safe_pdf_text(title), ln=True)
+        pdf.set_font("Helvetica", "", 10)
+        pdf.set_text_color(30, 41, 59)
+        pdf.multi_cell(0, 5.5, _safe_pdf_text(body))
+        pdf.ln(3)
+
+    section("VERIFIED WORKER IDENTITY", f"Voiceprint Checksum: {w.get('voiceprint_hash', 'N/A')}   |   e-Shram Ready: Yes\nService Locations: {', '.join(w.get('locations', [])) or 'India'}")
+    section("CORE TRADE SKILLS", ", ".join(w.get("key_skills", [])) or "Skilled Tradesperson")
+    section("RECENT VERIFIED WORK", w.get("best_project") or "Verified local site work")
+    section("EMPLOYER / CONTRACTOR REFERENCE", w.get("reference_contact") or "Verified on file")
+
+    if w.get("qa_question"):
+        qa_status = "Passed" if w.get("qa_verified") else "Recorded"
+        section(f"TRADE SKILL CHECK ({qa_status})", f"Q: {w['qa_question']}\nA: {w.get('qa_answer', '')}")
+
+    if reviews:
+        rev_lines = "\n".join(
+            f"- {r['rating']}/5 by {r['reviewer_name']} ({r.get('reviewer_role', 'Employer')}): {r['comment']}"
+            for r in reviews[:5]
+        )
+        section("EMPLOYER REVIEWS", rev_lines)
+
+    pdf_bytes = bytes(pdf.output())
+    safe_name = "".join(c if c.isalnum() else "_" for c in w["full_name"]).strip("_") or "Worker"
+    filename = f"{safe_name}_Awaaz_Resume.pdf"
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
 
 
 @app.post("/api/reviews")

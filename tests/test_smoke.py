@@ -85,6 +85,11 @@ def test_full_six_step_hinglish_onboarding():
         assert worker["qa_verified"] is True
         assert worker["trust_score"] >= 85
 
+        pdf_res = client.get(f"/api/workers/{worker['id']}/resume.pdf")
+        assert pdf_res.status_code == 200
+        assert pdf_res.headers["content-type"] == "application/pdf"
+        assert pdf_res.content.startswith(b"%PDF-")
+
 
 def test_reviews_and_job_matching_apply():
     with TestClient(app) as client:
