@@ -4,7 +4,9 @@
 
 **Live Demo:** https://awaaz-prototype.onrender.com
 
-Awaaz is a voice-first digital work identity platform for India's 400M+ informal workers (masons, carpenters, plumbers, electricians, cooks, domestic helpers). Workers speak in Hindi/Hinglish/regional speech and get a verified, portable digital work card with Trust Score, trade Q&A verification, voiceprint anti-fraud checksum, employer voice reviews, and smart job matching.
+![Awaaz Live Walkthrough](docs/awaaz_demo.gif)
+
+Awaaz is a voice-first digital work identity platform for India's 400M+ informal workers (masons, carpenters, plumbers, electricians, cooks, domestic helpers). Workers speak in English, Hindi, or Telugu and get a verified, portable 1-page PDF resume and digital work card with Trust Score, trade Q&A verification, employer reviews, and smart job matching.
 
 ## Quick Start (Docker — Zero Extra Steps)
 
