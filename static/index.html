@@ -665,9 +665,9 @@
               <span id="stepCounterLabel">Step 1 of 5</span>
               <div style="display:flex; align-items:center; gap:8px;">
                 <span id="ttsStatusLabel">Ready</span>
-                <button class="btn sm secondary" type="button" onclick="speakPrompt(true)" title="Tap to hear this question again">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                  <span data-i18n="btnReplay">Tap to Hear Again</span>
+                <button class="btn sm secondary" type="button" onclick="speakPrompt(true)" title="Replay current question">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M17.5 8.5a4 4 0 0 1 0 5"/><path d="M20 6a7.5 7.5 0 0 1 0 10"/></svg>
+                  <span data-i18n="btnReplay">Replay</span>
                 </button>
               </div>
             </div>
@@ -688,7 +688,6 @@
 
           <div class="btn-row">
             <button class="btn" id="sendBtn" onclick="submitStep()" data-i18n="btnSubmit">Submit Step</button>
-            <button class="btn secondary" onclick="speakPrompt(true)" data-i18n="btnListen">Speak Question Again</button>
             <button class="btn secondary" onclick="resetFlow()" data-i18n="btnReset">Reset</button>
           </div>
 
@@ -737,6 +736,17 @@
               <span>Reference: 0</span>
               <span>Experience (5+ yrs): 0</span>
             </div>
+          </div>
+
+          <div id="generatedResumeBox" style="display:none; margin-top: 14px; padding: 14px; border: 1px solid var(--accent-border); background: var(--accent-soft); border-radius: 10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+              <strong style="color:var(--accent); font-size:0.92rem;">Generated Worker Resume Ready</strong>
+              <div style="display:flex; gap:6px;">
+                <button class="btn sm" type="button" onclick="printSingleResume()">Print / Save PDF</button>
+                <button class="btn sm secondary" type="button" onclick="switchTab('cards', document.querySelectorAll('.tab-btn')[1])">View All Cards</button>
+              </div>
+            </div>
+            <div id="generatedResumeBody" class="muted" style="color:var(--text); font-size:0.84rem; line-height:1.5;"></div>
           </div>
         </div>
       </div>
@@ -811,8 +821,7 @@
         tabJobs: '3. Smart Job Matching',
         onboardTitle: '6-Step Voice Verification Interview',
         btnSubmit: 'Submit Step',
-        btnListen: 'Speak Question Again',
-        btnReplay: 'Tap to Hear Again',
+        btnReplay: 'Replay',
         btnReset: 'Reset',
         simNoise: 'Simulate Background Noise',
         simLowConf: 'Simulate Low-Confidence Accent',
@@ -845,8 +854,7 @@
         tabJobs: '3. Smart Job Matching',
         onboardTitle: '6-Step Voice Verification Interview',
         btnSubmit: 'Submit Step',
-        btnListen: 'Speak Question Again',
-        btnReplay: 'Tap to Hear Again',
+        btnReplay: 'Replay',
         btnReset: 'Reset',
         simNoise: 'Simulate Background Noise',
         simLowConf: 'Simulate Low-Confidence Accent',
@@ -879,8 +887,7 @@
         tabJobs: '3. Smart Job Matching',
         onboardTitle: '6-Step Voice Verification Interview',
         btnSubmit: 'Submit Step',
-        btnListen: 'Speak Question Again',
-        btnReplay: 'Tap to Hear Again',
+        btnReplay: 'Replay',
         btnReset: 'Reset',
         simNoise: 'Simulate Background Noise',
         simLowConf: 'Simulate Low-Confidence Accent',
@@ -1143,8 +1150,9 @@
       speakPrompt();
 
       if (data.status === 'completed') {
+        renderGeneratedResume(data.worker || flowState);
         loadWorkers();
-        showToast('Verified Work Card created and saved');
+        showToast('Verified Resume Card created and saved');
       }
     }
 
@@ -1183,6 +1191,32 @@
         <div class="detail-item"><span class="detail-key">Voiceprint ID</span><span class="detail-val">${flowState.voiceprint_hash || 'Pending completion'}</span></div>
       `;
       updateTrustMeter(flowState);
+    }
+
+    function renderGeneratedResume(w) {
+      const box = document.getElementById('generatedResumeBox');
+      const body = document.getElementById('generatedResumeBody');
+      if (!w || !w.full_name) return;
+      body.innerHTML = `
+        <div><strong>Name:</strong> ${w.full_name}</div>
+        <div><strong>Trade:</strong> ${w.primary_trade || 'Skilled Tradesperson'} (${w.experience_years || 3} yrs)</div>
+        <div><strong>Locations:</strong> ${(w.locations || []).join(', ') || 'India'}</div>
+        <div><strong>Verified Skills:</strong> ${(w.key_skills || []).join(', ') || '--'}</div>
+        <div><strong>Recent Work:</strong> ${w.best_project || '--'}</div>
+        <div><strong>Reference:</strong> ${w.reference_contact || '--'}</div>
+        <div><strong>Trust Score:</strong> ${w.trust_score || 85}/100 | <strong>Voiceprint:</strong> ${w.voiceprint_hash || '--'}</div>
+      `;
+      box.style.display = 'block';
+    }
+
+    function printSingleResume() {
+      const box = document.getElementById('generatedResumeBox');
+      const win = window.open('', '_blank', 'width=720,height=640');
+      if (!win) { window.print(); return; }
+      win.document.write(`<html><head><title>Awaaz Worker Resume</title><style>body{font-family:Inter,Arial,sans-serif;padding:32px;color:#0f172a;line-height:1.6}h1{font-size:20px;margin-bottom:4px}p{color:#475569;margin-top:0}.card{border:1px solid #cbd5e1;border-radius:10px;padding:20px;margin-top:16px}</style></head><body><h1>Awaaz Verified Worker Resume</h1><p>Voice-First Digital Work Identity</p><div class="card">${document.getElementById('generatedResumeBody').innerHTML}</div></body></html>`);
+      win.document.close();
+      win.focus();
+      win.print();
     }
 
     async function loadWorkers() {
