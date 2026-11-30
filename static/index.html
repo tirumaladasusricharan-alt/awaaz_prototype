@@ -969,6 +969,8 @@
     let historyStack = [];
     let autoSpeak = true;
     let isListening = false;
+    let manualStop = false;
+    let baseTranscript = '';
     let recognition = null;
     let allWorkers = [];
     let cachedVoices = [];
@@ -1438,32 +1440,53 @@
         return;
       }
       if (isListening && recognition) {
+        manualStop = true;
+        isListening = false;
         recognition.stop();
+        document.getElementById('micBtn').classList.remove('listening');
+        document.getElementById('micStatus').textContent = 'Stopped listening. Review or click Submit Step.';
         return;
       }
-      recognition = new SpeechRec();
-      recognition.lang = I18N[currentLang].speechLang;
-      recognition.interimResults = true;
-      recognition.onstart = () => {
-        isListening = true;
-        document.getElementById('micBtn').classList.add('listening');
-        document.getElementById('micStatus').textContent = `Listening (${I18N[currentLang].langLabel})...`;
+
+      manualStop = false;
+      baseTranscript = document.getElementById('transcriptInput').value.trim();
+
+      const startRec = () => {
+        recognition = new SpeechRec();
+        recognition.lang = I18N[currentLang].speechLang;
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.onstart = () => {
+          isListening = true;
+          document.getElementById('micBtn').classList.add('listening');
+          document.getElementById('micStatus').textContent = `Listening (${I18N[currentLang].langLabel}) — tap mic again to stop`;
+        };
+        recognition.onresult = (e) => {
+          const sessionText = Array.from(e.results).map(r => r[0].transcript).join(' ').trim();
+          document.getElementById('transcriptInput').value = baseTranscript
+            ? `${baseTranscript} ${sessionText}`.trim()
+            : sessionText;
+        };
+        recognition.onend = () => {
+          if (!manualStop && isListening) {
+            baseTranscript = document.getElementById('transcriptInput').value.trim();
+            try { startRec(); } catch (_) {
+              isListening = false;
+              document.getElementById('micBtn').classList.remove('listening');
+            }
+            return;
+          }
+          isListening = false;
+          document.getElementById('micBtn').classList.remove('listening');
+          const captured = document.getElementById('transcriptInput').value.trim();
+          document.getElementById('micStatus').textContent = captured
+            ? 'Voice captured. Click Submit Step when ready.'
+            : I18N[currentLang].micIdle;
+        };
+        recognition.start();
       };
-      recognition.onresult = (e) => {
-        const text = Array.from(e.results).map(r => r[0].transcript).join(' ');
-        document.getElementById('transcriptInput').value = text;
-      };
-      recognition.onend = () => {
-        isListening = false;
-        document.getElementById('micBtn').classList.remove('listening');
-        const captured = document.getElementById('transcriptInput').value.trim();
-        if (captured) {
-          document.getElementById('micStatus').textContent = 'Voice captured. Finish your sentence or click Submit Step.';
-        } else {
-          document.getElementById('micStatus').textContent = I18N[currentLang].micIdle;
-        }
-      };
-      recognition.start();
+
+      startRec();
     });
 
     fetch('/health').then(r => r.json()).then(d => {
