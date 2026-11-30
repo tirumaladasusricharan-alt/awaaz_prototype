@@ -39,7 +39,7 @@ if STATIC_DIR.exists():
 
 
 class OnboardStepRequest(BaseModel):
-    step: int = Field(..., ge=1, le=5)
+    step: int = Field(..., ge=1, le=10)
     transcript: str = Field(..., min_length=1)
     state: Dict[str, Any] = Field(default_factory=dict)
     language: str = "hi"
@@ -115,7 +115,7 @@ async def synthesize_speech(
 
 @app.post("/api/onboard")
 def onboard_step(payload: OnboardStepRequest) -> Dict[str, Any]:
-    """Process one step of the 6-step voice onboarding flow and persist on completion."""
+    """Process one step of the 10-step voice onboarding flow and persist on completion."""
     result = process_onboarding_step(
         step=payload.step,
         transcript=payload.transcript,
@@ -127,6 +127,15 @@ def onboard_step(payload: OnboardStepRequest) -> Dict[str, Any]:
 
     if result["status"] == "completed":
         s = result["state"]
+        extra_parts = [s.get("voice_bio", "").strip()]
+        if s.get("daily_rate"):
+            extra_parts.append(f"Expected Rate: {s['daily_rate']}")
+        if s.get("availability"):
+            extra_parts.append(f"Availability: {s['availability']}")
+        if s.get("spoken_languages"):
+            extra_parts.append(f"Languages: {s['spoken_languages']}")
+        full_bio = " | ".join(p for p in extra_parts if p)
+
         conn = get_connection()
         try:
             cur = conn.cursor()
@@ -139,17 +148,17 @@ def onboard_step(payload: OnboardStepRequest) -> Dict[str, Any]:
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
                 """,
                 (
-                    s.get("full_name", "Bharat Worker"),
+                    s.get("full_name", "Worker"),
                     s.get("primary_trade", "Skilled Tradesperson"),
                     int(s.get("experience_years", 3)),
-                    json.dumps(s.get("locations", ["Delhi NCR"])),
+                    json.dumps(s.get("locations", ["Local Area"])),
                     json.dumps(s.get("key_skills", ["General Maintenance"])),
                     s.get("best_project", ""),
                     s.get("reference_contact", ""),
                     s.get("qa_question", ""),
                     s.get("qa_answer", ""),
                     1 if s.get("qa_verified") else 0,
-                    s.get("voice_bio", ""),
+                    full_bio,
                     s.get("voiceprint_hash", "VP-0000-0000-NEW"),
                     int(s.get("trust_score", 85)),
                 ),
@@ -157,7 +166,11 @@ def onboard_step(payload: OnboardStepRequest) -> Dict[str, Any]:
             worker_id = cur.lastrowid
             conn.commit()
             row = conn.execute("SELECT * FROM workers WHERE id = ?", (worker_id,)).fetchone()
-            result["worker"] = row_to_worker(row, reviews=[])
+            worker_dict = row_to_worker(row, reviews=[])
+            for k in ("daily_rate", "availability", "spoken_languages", "tools_used"):
+                if s.get(k):
+                    worker_dict[k] = s[k]
+            result["worker"] = worker_dict
         finally:
             conn.close()
 

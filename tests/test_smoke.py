@@ -47,10 +47,15 @@ def test_full_six_step_hinglish_onboarding():
         state = {}
         steps = [
             (1, "Mera naam Raju Sharma hai, main plumber aur pipe fitting ka kaam karta hoon."),
-            (2, "Mujhe 8 saal ka experience hai, Jaipur aur Delhi mein kaam kiya hai."),
-            (3, "Vaishali Nagar mein 6 bathrooms ki poori plumbing line fit ki thi."),
-            (4, "Vikram Contractor, 9829011223"),
-            (5, "Pehle pressure check karke valve band karte hain, wall nahi todte."),
+            (2, "Mujhe 8 saal ka experience hai."),
+            (3, "Vizag aur Vijayawada mein kaam karta hoon."),
+            (4, "Pipe wrench, pressure pump, concealed valve fitting."),
+            (5, "MVP Colony mein 6 bathrooms ki poori plumbing line fit ki thi."),
+            (6, "900 rupees per day."),
+            (7, "Full-time local site work."),
+            (8, "Telugu aur Hindi."),
+            (9, "Vikram Contractor, 9829011223"),
+            (10, "Pehle pressure check karke valve band karte hain, wall nahi todte."),
         ]
 
         # Test noise & low-confidence guardrails first
@@ -81,7 +86,7 @@ def test_full_six_step_hinglish_onboarding():
         assert worker["full_name"] == "Raju Sharma"
         assert worker["primary_trade"] == "Plumber"
         assert worker["experience_years"] == 8
-        assert "Jaipur" in worker["locations"]
+        assert "Visakhapatnam (Vizag)" in worker["locations"]
         assert worker["qa_verified"] is True
         assert worker["trust_score"] >= 85
 

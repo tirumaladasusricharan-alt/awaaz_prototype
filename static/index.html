@@ -251,8 +251,8 @@
     /* Step Progress Bar */
     .stepper {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px 6px;
       margin-bottom: 14px;
     }
 
@@ -718,8 +718,10 @@
           </div>
 
           <div class="detail-list" id="liveDetails">
-            <div class="detail-item"><span class="detail-key">Skills</span><span class="detail-val">--</span></div>
+            <div class="detail-item"><span class="detail-key">Skills & Tools</span><span class="detail-val">--</span></div>
             <div class="detail-item"><span class="detail-key">Recent Work</span><span class="detail-val">--</span></div>
+            <div class="detail-item"><span class="detail-key">Daily Rate & Availability</span><span class="detail-val">--</span></div>
+            <div class="detail-item"><span class="detail-key">Languages</span><span class="detail-val">--</span></div>
             <div class="detail-item"><span class="detail-key">Reference</span><span class="detail-val">--</span></div>
             <div class="detail-item"><span class="detail-key">Voiceprint ID</span><span class="detail-val">Pending completion</span></div>
           </div>
@@ -820,7 +822,7 @@
         tabOnboard: '1. Voice Onboarding',
         tabCards: '2. Verified Work Cards',
         tabJobs: '3. Smart Job Matching',
-        onboardTitle: '6-Step Voice Verification Interview',
+        onboardTitle: '10-Step Voice Verification Interview',
         btnBack: 'Back',
         btnSubmit: 'Submit Step',
         btnReplay: 'Replay',
@@ -836,12 +838,17 @@
         speechLang: 'en-IN',
         initialPrompt: 'Hello! I am Awaaz. Please tell me your name and what kind of work you do.',
         micIdle: 'Tap microphone to speak in English, or type / use a preset below',
-        steps: ['Identity', 'Experience', 'Recent Work', 'Reference', 'Skill Check', 'Verified'],
+        steps: ['Name & Trade', 'Experience', 'City / Area', 'Tools', 'Recent Work', 'Daily Rate', 'Availability', 'Languages', 'Reference', 'Skill Check'],
         stepPrompts: [
           'Hello! I am Awaaz. Please tell me your name and what kind of work you do.',
-          'Great! How many years have you been doing this work, and in which cities?',
+          'How many years of experience do you have in this work?',
+          'Which city, town, or area do you live and work in?',
+          'What tools, machines, or specific type of work do you handle?',
           'Where did you do your best work recently, like a house, shop, or building?',
-          "Who did you work with last—can you tell me that owner's or contractor's name?"
+          'What daily wage or rate do you expect for your work?',
+          'What kind of work availability suits you—full-time, daily wage, or outstation?',
+          'Which languages can you speak and understand comfortably?',
+          "Who did you work with last—can you share that owner's or contractor's name?"
         ]
       },
       hi: {
@@ -854,7 +861,7 @@
         tabOnboard: '1. वॉइस ऑनबोर्डिंग',
         tabCards: '2. वेरिफाइड वर्क कार्ड',
         tabJobs: '3. स्मार्ट जॉब मैचिंग',
-        onboardTitle: '6-चरण वॉइस वेरिफिकेशन इंटरव्यू',
+        onboardTitle: '10-चरण वॉइस वेरिफिकेशन इंटरव्यू',
         btnBack: 'पीछे',
         btnSubmit: 'आगे बढ़ें',
         btnReplay: 'दोबारा सुनें',
@@ -869,11 +876,16 @@
         speechLang: 'hi-IN',
         initialPrompt: 'नमस्ते! मैं आवाज़ हूँ। आपका नाम और आप क्या काम करते हैं?',
         micIdle: 'हिंदी में बोलने के लिए माइक दबाएं',
-        steps: ['नाम और काम', 'अनुभव', 'हाल का काम', 'रेफरेंस', 'कौशल जांच', 'कार्ड तैयार'],
+        steps: ['नाम और काम', 'अनुभव', 'शहर / इलाका', 'औज़ार', 'हाल का काम', 'दैनिक रेट', 'उपलब्धता', 'भाषाएँ', 'रेफरेंस', 'कौशल जांच'],
         stepPrompts: [
           'नमस्ते! मैं आवाज़ हूँ। आपका नाम और आप क्या काम करते हैं?',
-          'बहुत बढ़िया! आपको इस काम का कितने साल का अनुभव है और किन शहरों में काम किया है?',
+          'आपको इस काम का कितने साल का अनुभव है?',
+          'आप किस शहर, कस्बे या इलाके में रहते हैं और काम करते हैं?',
+          'आप काम में कौन-कौन से औज़ार, मशीन या खास तरीका इस्तेमाल करते हैं?',
           'अभी हाल में आपने सबसे अच्छा काम किस घर, दुकान या बिल्डिंग में किया?',
+          'आप एक दिन की कितनी मज़दूरी या रेट लेते हैं?',
+          'आप किस तरह का काम करना चाहते हैं—पूरा दिन, रोज़ाना दिहाड़ी या बाहर जाकर?',
+          'आप कौन-कौन सी भाषाएँ बोल और समझ सकते हैं?',
           'पिछली बार आपने किस मालिक या ठेकेदार के साथ काम किया, उनका नाम बता सकते हैं?'
         ]
       },
@@ -887,7 +899,7 @@
         tabOnboard: '1. వాయిస్ ఆన్‌బోర్డింగ్',
         tabCards: '2. వెరిఫైడ్ వర్క్ కార్డులు',
         tabJobs: '3. స్మార్ట్ జాబ్ మ్యాచింగ్',
-        onboardTitle: '6-దశల వాయిస్ వెరిఫికేషన్ ఇంటర్వ్యూ',
+        onboardTitle: '10-దశల వాయిస్ వెరిఫికేషన్ ఇంటర్వ్యూ',
         btnBack: 'వెనక్కి',
         btnSubmit: 'ముందుకు',
         btnReplay: 'మళ్ళీ వినండి',
@@ -902,11 +914,16 @@
         speechLang: 'te-IN',
         initialPrompt: 'నమస్కారం! నేను అవాజ్. మీ పేరు మరియు మీరు చేసే పని గురించి చెప్పండి.',
         micIdle: 'తెలుగులో మాట్లాడటానికి మైక్ నొక్కండి',
-        steps: ['పేరు & పని', 'అనుభవం', 'తాజా పని', 'రిఫరెన్స్', 'నైపుణ్య పరీక్ష', 'కార్డ్ సిద్ధం'],
+        steps: ['పేరు & పని', 'అనుభవం', 'నగరం / ప్రాంతం', 'సాధనాలు', 'తాజా పని', 'రోజువారీ రేటు', 'అందుబాటు', 'భాషలు', 'రిఫరెన్స్', 'నైపుణ్య పరీక్ష'],
         stepPrompts: [
           'నమస్కారం! నేను అవాజ్. మీ పేరు మరియు మీరు చేసే పని గురించి చెప్పండి.',
-          'చాలా మంచిది! మీకు ఈ పనిలో ఎన్ని సంవత్సరాల అనుభవం ఉంది మరియు ఏ నగరాల్లో పని చేశారు?',
+          'మీకు ఈ పనిలో ఎన్ని సంవత్సరాల అనుభవం ఉంది?',
+          'మీరు ఏ నగరం, పట్టణం లేదా ప్రాంతంలో నివసిస్తున్నారు మరియు పని చేస్తున్నారు?',
+          'మీరు పనిలో ఏ సాధనాలు, యంత్రాలు లేదా ప్రత్యేకమైన పనులు చేస్తారు?',
           'మీరు ఈ మధ్య మంచి పని ఎక్కడ చేశారు—ఒక ఇల్లు, షాప్ లేదా బిల్డింగ్‌లో?',
+          'మీ పనికి రోజుకు ఎంత కూలీ లేదా రేటు ఆశిస్తున్నారు?',
+          'మీరు ఎలాంటి పని చేయడానికి సిద్ధంగా ఉన్నారు—ఫుల్-టైమ్, రోజువారీ కూలీ లేదా బయటి ఊర్లు?',
+          'మీరు ఏయే భాషలు మాట్లాడగలరు మరియు అర్థం చేసుకోగలరు?',
           'మీరు చివరిగా ఏ యజమాని లేదా మేస్త్రి దగ్గర పని చేశారు, వారి పేరు చెప్పగలరా?'
         ]
       }
@@ -916,48 +933,78 @@
       en: {
         ramesh: [
           'My name is Ramesh Verma and I work as a tile and marble mason.',
-          'I have 8 years of experience working in Gurgaon and Delhi.',
-          'Completed full Italian marble flooring for a 4BHK villa in DLF Phase 2.',
-          'Sharma Builders, phone 9811011223.',
-          'We always use epoxy chemical adhesive and grout on kitchen counters for durability.'
+          '8 years',
+          'Visakhapatnam Vizag and Vijayawada',
+          'Tile cutter, leveling machine, epoxy grouting',
+          'Completed full marble flooring for a house in MVP Colony.',
+          '900 rupees per day',
+          'Full-time and local daily wage',
+          'Telugu, Hindi, and basic English',
+          'Sharma Builders, 9811011223',
+          'We always use epoxy chemical adhesive and grout on kitchen counters.'
         ],
         sunita: [
           'My name is Sunita Devi and I am a home chef and tiffin cook.',
-          'I have 6 years of experience cooking in Bengaluru and Indiranagar.',
-          'Prepared daily tiffin meals for 35 IT professionals with full hygiene.',
-          'Ananya Rao, phone 9900122334.',
+          '6 years',
+          'Hyderabad and Secunderabad',
+          'Tiffin packing, South and North Indian cooking',
+          'Prepared daily home meals for 35 office staff in Madhapur.',
+          '750 rupees per day',
+          'Full-time morning and evening',
+          'Telugu and Hindi',
+          'Ananya Rao, 9900122334',
           'I wash all vegetables fresh and keep oil minimal with strict kitchen hygiene.'
         ]
       },
       hi: {
         ramesh: [
           'Mera naam Ramesh Verma hai aur main tile marble mistri hoon.',
-          'Mujhe 8 saal ka experience hai, Gurgaon aur Delhi mein kaam kiya hai.',
-          'DLF Phase 2 mein 4BHK villa ka poora Italian marble flooring kiya tha.',
-          'Sharma Builders, phone 9811011223.',
-          'Kitchen counter mein chemical adhesive aur epoxy lagate hain taaki tile pakki rahe.'
+          '8 saal',
+          'Visakhapatnam aur Vijayawada',
+          'Tile cutter, laser level, epoxy grouting',
+          'MVP Colony mein ek ghar ka poora marble flooring kiya.',
+          '900 rupaye roz',
+          'Full-time aur daily wage',
+          'Hindi aur Telugu',
+          'Sharma Builders, 9811011223',
+          'Kitchen counter mein chemical adhesive aur epoxy lagate hain.'
         ],
         sunita: [
           'Mera naam Sunita Devi hai aur main ghar ka khana aur tiffin cook hoon.',
-          'Mujhe 6 saal ka experience hai, Bengaluru aur Indiranagar mein kaam kiya hai.',
-          'Rozana 35 IT employees ke liye fresh North Indian tiffin banati hoon.',
-          'Ananya Rao, phone 9900122334.',
+          '6 saal',
+          'Hyderabad',
+          'Tiffin service, North aur South Indian rasoi',
+          'Madhapur mein 35 logo ke liye rozana tiffin banaya.',
+          '750 rupaye roz',
+          'Full-time subah shaam',
+          'Hindi aur Telugu',
+          'Ananya Rao, 9900122334',
           'Sabzi dhokar fresh banati hoon aur tel kam rakhti hoon, poori hygiene ke saath.'
         ]
       },
       te: {
         ramesh: [
           'Naa peru Ramesh Verma, nenu tile mariyu marble mestri pani chestanu.',
-          'Naaku 8 samvatsarala anubhavam undi, Hyderabad mariyu Vijayawada lo pani chesanu.',
-          'Jubilee Hills lo 4BHK villa ki poorthi Italian marble flooring chesanu.',
-          'Sharma Builders, phone 9811011223.',
+          '8 samvatsaralu',
+          'Vizag mariyu Vijayawada',
+          'Tile cutter, leveling machine, epoxy grouting',
+          'MVP Colony lo oka intiki poorthi marble flooring chesanu.',
+          'Roju ku 900 rupayalu',
+          'Full-time mariyu daily wage',
+          'Telugu mariyu Hindi',
+          'Sharma Builders, 9811011223',
           'Kitchen counter tile kosam memu chemical adhesive mariyu epoxy vadatamu.'
         ],
         sunita: [
           'Naa peru Sunita Devi, nenu home chef mariyu tiffin vanta chestanu.',
-          'Naaku 6 samvatsarala anubhavam undi, Hyderabad lo tiffin service nadipanu.',
-          'Roju 35 mandi employees ki fresh home food mariyu tiffins tayaru chesanu.',
-          'Ananya Rao, phone 9900122334.',
+          '6 samvatsaralu',
+          'Hyderabad mariyu Guntur',
+          'Tiffin service, intlo vanta',
+          'Madhapur lo 35 mandi employees ki roju tiffins tayaru chesanu.',
+          'Roju ku 750 rupayalu',
+          'Full-time morning mariyu evening',
+          'Telugu mariyu Hindi',
+          'Ananya Rao, 9900122334',
           'Kooragayalu subhramga kadigi fresh ga vandutanu, oil takkuva vadatamu.'
         ]
       }
@@ -1004,14 +1051,14 @@
       });
       document.getElementById('kpiLangLabel').textContent = dict.langLabel;
       document.getElementById('micStatus').textContent = dict.micIdle;
-      if (currentStep >= 1 && currentStep <= 4 && dict.stepPrompts[currentStep - 1]) {
+      if (currentStep >= 1 && currentStep <= 9 && dict.stepPrompts[currentStep - 1]) {
         document.getElementById('assistantPrompt').textContent = dict.stepPrompts[currentStep - 1];
-      } else if (currentStep === 6) {
+      } else if (currentStep === 11) {
         const wName = flowState.full_name || 'Worker';
         const doneMap = {
-          en: `${wName}, your verified Awaaz Work Card has been created.`,
-          hi: `${wName}, आपका वेरिफाइड आवाज़ वर्क कार्ड बन गया है!`,
-          te: `${wName}, మీ వెరిఫైడ్ అవాజ్ వర్క్ కార్డ్ సిద్ధమైంది.`
+          en: `${wName}, your verified Awaaz Work Card and Resume are ready.`,
+          hi: `${wName}, आपका वेरिफाइड आवाज़ वर्क कार्ड और रेज़्यूमे तैयार है!`,
+          te: `${wName}, మీ వెరిఫైడ్ అవాజ్ వర్క్ కార్డ్ మరియు రెజ్యూమే సిద్ధంగా ఉన్నాయి.`
         };
         document.getElementById('assistantPrompt').textContent = doneMap[lang] || doneMap.en;
       }
@@ -1098,7 +1145,7 @@
         return `<div class="step-item ${cls}"><div class="step-bar-line"></div><div class="step-label">${stepNum}. ${label}</div></div>`;
       }).join('');
       document.getElementById('stepCounterLabel').textContent =
-        currentStep <= 5 ? `Step ${currentStep} of 5` : 'Verification Complete';
+        currentStep <= 10 ? `Step ${currentStep} of 10` : 'Verification Complete';
     }
 
     function drawIdleWave() {
@@ -1160,7 +1207,7 @@
       currentStep = prev.step;
       flowState = prev.state;
       const dict = I18N[currentLang];
-      const promptText = (currentStep >= 1 && currentStep <= 4 && dict.stepPrompts[currentStep - 1])
+      const promptText = (currentStep >= 1 && currentStep <= 9 && dict.stepPrompts[currentStep - 1])
         ? dict.stepPrompts[currentStep - 1]
         : prev.prompt;
       document.getElementById('assistantPrompt').textContent = promptText;
@@ -1174,7 +1221,7 @@
 
     async function submitStep() {
       const transcript = document.getElementById('transcriptInput').value.trim();
-      if (!transcript || currentStep > 5) return;
+      if (!transcript || currentStep > 10) return;
 
       const res = await fetch('/api/onboard', {
         method: 'POST',
@@ -1250,8 +1297,10 @@
       document.getElementById('liveBadges').innerHTML = badges.join('') || '<span class="badge neutral">Step 1 Pending</span>';
 
       document.getElementById('liveDetails').innerHTML = `
-        <div class="detail-item"><span class="detail-key">Skills</span><span class="detail-val">${(flowState.key_skills || []).join(', ') || '--'}</span></div>
+        <div class="detail-item"><span class="detail-key">Skills & Tools</span><span class="detail-val">${(flowState.key_skills || []).join(', ') || '--'}</span></div>
         <div class="detail-item"><span class="detail-key">Recent Work</span><span class="detail-val">${flowState.best_project || '--'}</span></div>
+        <div class="detail-item"><span class="detail-key">Daily Rate & Availability</span><span class="detail-val">${[flowState.daily_rate, flowState.availability].filter(Boolean).join(' | ') || '--'}</span></div>
+        <div class="detail-item"><span class="detail-key">Languages</span><span class="detail-val">${flowState.spoken_languages || '--'}</span></div>
         <div class="detail-item"><span class="detail-key">Reference</span><span class="detail-val">${flowState.reference_contact || '--'}</span></div>
         <div class="detail-item"><span class="detail-key">Voiceprint ID</span><span class="detail-val">${flowState.voiceprint_hash || 'Pending completion'}</span></div>
       `;

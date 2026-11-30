@@ -77,46 +77,63 @@ TRADE_CATALOG: Dict[str, Dict[str, Any]] = {
 }
 
 CITY_LIST = [
-    "Delhi", "Delhi NCR", "New Delhi", "Gurgaon", "Gurugram", "Noida",
-    "Mumbai", "Andheri", "Bandra", "Bengaluru", "Bangalore", "Indiranagar",
-    "Koramangala", "Hyderabad", "Secunderabad", "Vijayawada", "Visakhapatnam",
-    "Warangal", "Guntur", "Tirupati", "Pune", "Jaipur", "Lucknow", "Patna",
-    "Chennai", "Kolkata", "Ahmedabad", "Surat", "Indore", "Bhopal",
+    "Visakhapatnam", "Vizag", "Vijayawada", "Guntur", "Tirupati", "Rajahmundry",
+    "Kakinada", "Nellore", "Kurnool", "Anantapur", "Kadapa", "Vizianagaram",
+    "Srikakulam", "Eluru", "Ongole", "Hyderabad", "Secunderabad", "Warangal",
+    "Karimnagar", "Nizamabad", "Khammam", "Delhi", "Delhi NCR", "New Delhi",
+    "Gurgaon", "Gurugram", "Noida", "Mumbai", "Andheri", "Bandra", "Bengaluru",
+    "Bangalore", "Indiranagar", "Koramangala", "Pune", "Jaipur", "Lucknow",
+    "Patna", "Chennai", "Coimbatore", "Madurai", "Kolkata", "Ahmedabad",
+    "Surat", "Vadodara", "Indore", "Bhopal", "Nagpur", "Kochi", "Bhubaneswar",
 ]
 
+CITY_ALIASES = {
+    "vizag": "Visakhapatnam (Vizag)",
+    "bangalore": "Bengaluru",
+    "gurgaon": "Gurugram",
+}
+
 STEP_PROMPTS = [
-    "Namaste! Main Awaaz hoon. Aapka naam aur aap kya kaam karte hain?",
-    "Bahut badiya! Aapko is kaam ka kitne saal ka experience hai aur kin shehron mein kaam kiya hai?",
-    "Abhi haal mein aapne sabse achha kaam kis ghar, dukaan ya building mein kiya?",
-    "Pichhli baar aapne kis maalik ya thekedaar ke saath kaam kiya, unka naam bata sakte hain?",
-    None,  # Dynamic trade-specific Q&A
-    "Shukriya! Aapka verified Awaaz Work Card taiyaar hai.",
+    "नमस्ते! मैं आवाज़ हूँ। आपका नाम और आप क्या काम करते हैं?",
+    "आपको इस काम का कितने साल का अनुभव है?",
+    "आप किस शहर, कस्बे या इलाके में रहते हैं और काम करते हैं?",
+    "आप काम में कौन-कौन से औज़ार, मशीन या खास तरीका इस्तेमाल करते हैं?",
+    "अभी हाल में आपने सबसे अच्छा काम किस घर, दुकान या बिल्डिंग में किया?",
+    "आप एक दिन की कितनी मज़दूरी या रेट लेते हैं?",
+    "आप किस तरह का काम करना चाहते हैं—पूरा दिन, रोज़ाना दिहाड़ी या बाहर जाकर?",
+    "आप कौन-कौन सी भाषाएँ बोल और समझ सकते हैं?",
+    "पिछली बार आपने किस मालिक या ठेकेदार के साथ काम किया, उनका नाम बता सकते हैं?",
+    None,
+    "धन्यवाद! आपका वेरिफाइड आवाज़ वर्क कार्ड और रेज़्यूमे तैयार है।",
 ]
 
 STEP_PROMPTS_BY_LANG: Dict[str, List[Any]] = {
-    "hi": [
-        "नमस्ते! मैं आवाज़ हूँ। आपका नाम और आप क्या काम करते हैं?",
-        "बहुत बढ़िया! आपको इस काम का कितने साल का अनुभव है और किन शहरों में काम किया है?",
-        "अभी हाल में आपने सबसे अच्छा काम किस घर, दुकान या बिल्डिंग में किया?",
-        "पिछली बार आपने किस मालिक या ठेकेदार के साथ काम किया, उनका नाम बता सकते हैं?",
-        None,
-        "धन्यवाद! आपका वेरिफाइड आवाज़ वर्क कार्ड तैयार है।",
-    ],
+    "hi": STEP_PROMPTS,
     "en": [
         "Hello! I am Awaaz. Please tell me your name and what kind of work you do.",
-        "Great! How many years have you been doing this work, and in which cities?",
+        "How many years of experience do you have in this work?",
+        "Which city, town, or area do you live and work in?",
+        "What tools, machines, or specific type of work do you handle?",
         "Where did you do your best work recently, like a house, shop, or building?",
-        "Who did you work with last—can you tell me that owner's or contractor's name?",
+        "What daily wage or rate do you expect for your work?",
+        "What kind of work availability suits you—full-time, daily wage, or outstation?",
+        "Which languages can you speak and understand comfortably?",
+        "Who did you work with last—can you share that owner's or contractor's name?",
         None,
-        "Thank you! Your verified Awaaz Work Card is now ready.",
+        "Thank you! Your verified Awaaz Work Card and Resume are now ready.",
     ],
     "te": [
         "నమస్కారం! నేను అవాజ్. మీ పేరు మరియు మీరు చేసే పని గురించి చెప్పండి.",
-        "చాలా మంచిది! మీకు ఈ పనిలో ఎన్ని సంవత్సరాల అనుభవం ఉంది మరియు ఏ నగరాల్లో పని చేశారు?",
+        "మీకు ఈ పనిలో ఎన్ని సంవత్సరాల అనుభవం ఉంది?",
+        "మీరు ఏ నగరం, పట్టణం లేదా ప్రాంతంలో నివసిస్తున్నారు మరియు పని చేస్తున్నారు?",
+        "మీరు పనిలో ఏ సాధనాలు, యంత్రాలు లేదా ప్రత్యేకమైన పనులు చేస్తారు?",
         "మీరు ఈ మధ్య మంచి పని ఎక్కడ చేశారు—ఒక ఇల్లు, షాప్ లేదా బిల్డింగ్‌లో?",
+        "మీ పనికి రోజుకు ఎంత కూలీ లేదా రేటు ఆశిస్తున్నారు?",
+        "మీరు ఎలాంటి పని చేయడానికి సిద్ధంగా ఉన్నారు—ఫుల్-టైమ్, రోజువారీ కూలీ లేదా బయటి ఊర్లు?",
+        "మీరు ఏయే భాషలు మాట్లాడగలరు మరియు అర్థం చేసుకోగలరు?",
         "మీరు చివరిగా ఏ యజమాని లేదా మేస్త్రి దగ్గర పని చేశారు, వారి పేరు చెప్పగలరా?",
         None,
-        "ధన్యవాదాలు! మీ వెరిఫైడ్ అవాజ్ వర్క్ కార్డ్ సిద్ధంగా ఉంది.",
+        "ధన్యవాదాలు! మీ వెరిఫైడ్ అవాజ్ వర్క్ కార్డ్ మరియు రెజ్యూమే సిద్ధంగా ఉన్నాయి.",
     ],
 }
 
@@ -201,10 +218,28 @@ def extract_experience(text: str) -> int:
 
 
 def extract_locations(text: str) -> List[str]:
-    """Extract Indian cities/localities mentioned in speech."""
+    """Dynamically extract Indian cities, towns, or local areas mentioned in speech."""
     lower = text.lower()
-    found = [city for city in CITY_LIST if city.lower() in lower]
-    return found or ["Delhi NCR"]
+    found: List[str] = []
+    for city in CITY_LIST:
+        if re.search(rf"\b{re.escape(city.lower())}\b", lower):
+            canonical = CITY_ALIASES.get(city.lower(), city)
+            if canonical not in found:
+                found.append(canonical)
+    if found:
+        return found
+
+    # Dynamic fallback: strip common filler words and preserve the user's spoken place name
+    filler = {
+        "i", "live", "stay", "staying", "work", "working", "in", "at", "from", "near",
+        "and", "the", "city", "town", "area", "main", "hum", "mein", "se", "rahta",
+        "rehta", "kaam", "karta", "hoon", "nenu", "lo", "daggara", "pani", "chestanu",
+    }
+    cleaned = re.sub(r"[,.;!?]+", " ", text).split()
+    place_words = [w for w in cleaned if w.lower() not in filler]
+    if place_words:
+        return [" ".join(w.capitalize() for w in place_words[:4])]
+    return ["Local Area"]
 
 
 def verify_qa_answer(trade: str, answer: str) -> bool:
@@ -282,14 +317,41 @@ def process_onboarding_step(
         next_step = 2
     elif step == 2:
         updated["experience_years"] = extract_experience(transcript)
-        updated["locations"] = extract_locations(transcript)
+        if any(c.lower() in transcript.lower() for c in CITY_LIST):
+            updated["locations"] = extract_locations(transcript)
         next_prompt = prompts[2]
         next_step = 3
     elif step == 3:
-        updated["best_project"] = transcript.strip()
+        updated["locations"] = extract_locations(transcript)
         next_prompt = prompts[3]
         next_step = 4
     elif step == 4:
+        updated["tools_used"] = transcript.strip()
+        tools = [t.strip().title() for t in re.split(r"[,/&]|\band\b|\baur\b|\bmariyu\b", transcript) if t.strip()]
+        existing = list(updated.get("key_skills") or [])
+        for tool in tools[:4]:
+            if tool and tool not in existing:
+                existing.append(tool)
+        updated["key_skills"] = existing[:6]
+        next_prompt = prompts[4]
+        next_step = 5
+    elif step == 5:
+        updated["best_project"] = transcript.strip()
+        next_prompt = prompts[5]
+        next_step = 6
+    elif step == 6:
+        updated["daily_rate"] = transcript.strip()
+        next_prompt = prompts[6]
+        next_step = 7
+    elif step == 7:
+        updated["availability"] = transcript.strip()
+        next_prompt = prompts[7]
+        next_step = 8
+    elif step == 8:
+        updated["spoken_languages"] = transcript.strip()
+        next_prompt = prompts[8]
+        next_step = 9
+    elif step == 9:
         updated["reference_contact"] = transcript.strip()
         trade = updated.get("primary_trade", "Tile & Marble Mason")
         default_qa = {
@@ -305,7 +367,7 @@ def process_onboarding_step(
             "te": "చివరి సాంకేతిక ప్రశ్న:",
         }[lang]
         next_prompt = f"{qa_prefix} {qa_q}"
-        next_step = 5
+        next_step = 10
     else:
         updated["qa_answer"] = transcript.strip()
         verified = verify_qa_answer(updated.get("primary_trade", ""), transcript)
@@ -329,10 +391,10 @@ def process_onboarding_step(
             "te": f"{worker_name}, మీ వెరిఫైడ్ అవాజ్ వర్క్ కార్డ్ సిద్ధమైంది.",
         }
         next_prompt = done_prompts[lang]
-        next_step = 6
+        next_step = 11
 
     return {
-        "status": "completed" if next_step == 6 else "ok",
+        "status": "completed" if next_step == 11 else "ok",
         "step": next_step,
         "language": lang,
         "assistant_prompt": next_prompt,
