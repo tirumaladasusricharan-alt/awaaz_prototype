@@ -721,6 +721,7 @@
 
           <div class="btn-row">
             <button class="btn secondary" id="backBtn" type="button" onclick="prevStep()" disabled data-i18n="btnBack">Back</button>
+            <button class="btn secondary" id="typeBtn" type="button" onclick="focusTypeMode()" data-i18n="btnType">Type Answer</button>
             <button class="btn" id="sendBtn" onclick="submitStep()" data-i18n="btnSubmit">Submit Step</button>
           </div>
 
@@ -857,6 +858,7 @@
         tabJobs: '3. Smart Job Matching',
         onboardTitle: '10-Step Voice Verification Interview',
         btnBack: 'Back',
+        btnType: 'Type Answer',
         btnSubmit: 'Submit Step',
         btnReplay: 'Replay',
         btnReset: 'Reset',
@@ -896,6 +898,7 @@
         tabJobs: '3. स्मार्ट जॉब मैचिंग',
         onboardTitle: '10-चरण वॉइस वेरिफिकेशन इंटरव्यू',
         btnBack: 'पीछे',
+        btnType: 'लिखकर जवाब दें',
         btnSubmit: 'आगे बढ़ें',
         btnReplay: 'दोबारा सुनें',
         simNoise: 'बैकग्राउंड शोर टेस्ट करें',
@@ -934,6 +937,7 @@
         tabJobs: '3. స్మార్ట్ జాబ్ మ్యాచింగ్',
         onboardTitle: '10-దశల వాయిస్ వెరిఫికేషన్ ఇంటర్వ్యూ',
         btnBack: 'వెనక్కి',
+        btnType: 'టైప్ చేయండి',
         btnSubmit: 'ముందుకు',
         btnReplay: 'మళ్ళీ వినండి',
         simNoise: 'బ్యాక్‌గ్రౌండ్ శబ్దం పరీక్షించండి',
@@ -1232,6 +1236,18 @@
         await submitStep();
         await new Promise(r => setTimeout(r, 250));
       }
+    }
+
+    function focusTypeMode() {
+      if (isListening && recognition) {
+        manualStop = true;
+        isListening = false;
+        recognition.stop();
+        document.getElementById('micBtn').classList.remove('listening');
+      }
+      const box = document.getElementById('transcriptInput');
+      box.focus();
+      document.getElementById('micStatus').textContent = 'Type your answer below and click Submit Step.';
     }
 
     function prevStep() {
