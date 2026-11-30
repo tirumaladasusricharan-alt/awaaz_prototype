@@ -86,7 +86,7 @@ def test_full_six_step_hinglish_onboarding():
         assert worker["full_name"] == "Raju Sharma"
         assert worker["primary_trade"] == "Plumber"
         assert worker["experience_years"] == 8
-        assert "Visakhapatnam (Vizag)" in worker["locations"]
+        assert "Visakhapatnam" in worker["locations"]
         assert worker["qa_verified"] is True
         assert worker["trust_score"] >= 85
 

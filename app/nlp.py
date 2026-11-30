@@ -88,7 +88,7 @@ CITY_LIST = [
 ]
 
 CITY_ALIASES = {
-    "vizag": "Visakhapatnam (Vizag)",
+    "vizag": "Visakhapatnam",
     "bangalore": "Bengaluru",
     "gurgaon": "Gurugram",
 }
