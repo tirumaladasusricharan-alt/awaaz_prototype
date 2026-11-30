@@ -663,7 +663,13 @@
           <div class="prompt-box">
             <div class="prompt-meta">
               <span id="stepCounterLabel">Step 1 of 5</span>
-              <span id="ttsStatusLabel">Ready</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span id="ttsStatusLabel">Ready</span>
+                <button class="btn sm secondary" type="button" onclick="speakPrompt(true)" title="Tap to hear this question again">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span data-i18n="btnReplay">Tap to Hear Again</span>
+                </button>
+              </div>
             </div>
             <div class="prompt-text" id="assistantPrompt"></div>
           </div>
@@ -682,7 +688,7 @@
 
           <div class="btn-row">
             <button class="btn" id="sendBtn" onclick="submitStep()" data-i18n="btnSubmit">Submit Step</button>
-            <button class="btn secondary" onclick="speakPrompt()" data-i18n="btnListen">Speak Question</button>
+            <button class="btn secondary" onclick="speakPrompt(true)" data-i18n="btnListen">Speak Question Again</button>
             <button class="btn secondary" onclick="resetFlow()" data-i18n="btnReset">Reset</button>
           </div>
 
@@ -714,7 +720,7 @@
 
           <div class="detail-list" id="liveDetails">
             <div class="detail-item"><span class="detail-key">Skills</span><span class="detail-val">--</span></div>
-            <div class="detail-item"><span class="detail-key">Best Project</span><span class="detail-val">--</span></div>
+            <div class="detail-item"><span class="detail-key">Recent Work</span><span class="detail-val">--</span></div>
             <div class="detail-item"><span class="detail-key">Reference</span><span class="detail-val">--</span></div>
             <div class="detail-item"><span class="detail-key">Voiceprint ID</span><span class="detail-val">Pending completion</span></div>
           </div>
@@ -805,7 +811,8 @@
         tabJobs: '3. Smart Job Matching',
         onboardTitle: '6-Step Voice Verification Interview',
         btnSubmit: 'Submit Step',
-        btnListen: 'Speak Question',
+        btnListen: 'Speak Question Again',
+        btnReplay: 'Tap to Hear Again',
         btnReset: 'Reset',
         simNoise: 'Simulate Background Noise',
         simLowConf: 'Simulate Low-Confidence Accent',
@@ -816,9 +823,15 @@
         reviewTitle: 'Add Employer Verification Review',
         jobsTitle: 'Smart Local Job Matching',
         speechLang: 'en-IN',
-        initialPrompt: 'Hello! I am Awaaz. Please tell me your full name and the trade or work you do.',
+        initialPrompt: 'Hello! I am Awaaz. Please tell me your name and what kind of work you do.',
         micIdle: 'Tap microphone to speak in English, or type / use a preset below',
-        steps: ['Identity', 'Experience', 'Project', 'Reference', 'Skill Check', 'Verified']
+        steps: ['Identity', 'Experience', 'Recent Work', 'Reference', 'Skill Check', 'Verified'],
+        stepPrompts: [
+          'Hello! I am Awaaz. Please tell me your name and what kind of work you do.',
+          'Great! How many years have you been doing this work, and in which cities?',
+          'Where did you do your best work recently, like a house, shop, or building?',
+          "Who did you work with last—can you tell me that owner's or contractor's name?"
+        ]
       },
       hi: {
         appTitle: 'Awaaz — Voice-First Work Identity',
@@ -832,7 +845,8 @@
         tabJobs: '3. Smart Job Matching',
         onboardTitle: '6-Step Voice Verification Interview',
         btnSubmit: 'Submit Step',
-        btnListen: 'Speak Question',
+        btnListen: 'Speak Question Again',
+        btnReplay: 'Tap to Hear Again',
         btnReset: 'Reset',
         simNoise: 'Simulate Background Noise',
         simLowConf: 'Simulate Low-Confidence Accent',
@@ -845,7 +859,13 @@
         speechLang: 'hi-IN',
         initialPrompt: 'Namaste! Main Awaaz hoon. Aapka naam aur aap kya kaam karte hain?',
         micIdle: 'Hindi mein bolne ke liye mic dabayein, ya neeche preset chunein',
-        steps: ['Naam & Kaam', 'Experience', 'Best Kaam', 'Reference', 'Skill Check', 'Card Ready']
+        steps: ['Naam & Kaam', 'Experience', 'Haal Ka Kaam', 'Reference', 'Skill Check', 'Card Ready'],
+        stepPrompts: [
+          'Namaste! Main Awaaz hoon. Aapka naam aur aap kya kaam karte hain?',
+          'Bahut badiya! Aapko is kaam ka kitne saal ka experience hai aur kin shehron mein kaam kiya hai?',
+          'Abhi haal mein aapne sabse achha kaam kis ghar, dukaan ya building mein kiya?',
+          'Pichhli baar aapne kis maalik ya thekedaar ke saath kaam kiya, unka naam bata sakte hain?'
+        ]
       },
       te: {
         appTitle: 'Awaaz — Voice-First Work Identity',
@@ -859,7 +879,8 @@
         tabJobs: '3. Smart Job Matching',
         onboardTitle: '6-Step Voice Verification Interview',
         btnSubmit: 'Submit Step',
-        btnListen: 'Speak Question',
+        btnListen: 'Speak Question Again',
+        btnReplay: 'Tap to Hear Again',
         btnReset: 'Reset',
         simNoise: 'Simulate Background Noise',
         simLowConf: 'Simulate Low-Confidence Accent',
@@ -872,7 +893,13 @@
         speechLang: 'te-IN',
         initialPrompt: 'Namaskaram! Nenu Awaaz. Mee peru mariyu meeru chese pani gurinchi cheppandi.',
         micIdle: 'Telugu lo matladataniki mic nokkandi, leda kindha preset vadandi',
-        steps: ['Peru & Pani', 'Anubhavam', 'Best Project', 'Reference', 'Skill Check', 'Card Ready']
+        steps: ['Peru & Pani', 'Anubhavam', 'Recent Pani', 'Reference', 'Skill Check', 'Card Ready'],
+        stepPrompts: [
+          'Namaskaram! Nenu Awaaz. Mee peru mariyu meeru chese pani gurinchi cheppandi.',
+          'Chala manchidi! Meeku ee panilo enni samvatsarala anubhavam undi mariyu ye oollalo pani chesaru?',
+          'Meeru ee madhya manchi pani ekkada chesaru—oka illu, shop leda building lo?',
+          'Meeru chivariga ye yajamani leda mestri daggara pani chesaru, vaari peru cheppandi?'
+        ]
       }
     };
 
@@ -965,8 +992,8 @@
       });
       document.getElementById('kpiLangLabel').textContent = dict.langLabel;
       document.getElementById('micStatus').textContent = dict.micIdle;
-      if (currentStep === 1 && Object.keys(flowState).length === 0) {
-        document.getElementById('assistantPrompt').textContent = dict.initialPrompt;
+      if (currentStep >= 1 && currentStep <= 4 && dict.stepPrompts[currentStep - 1]) {
+        document.getElementById('assistantPrompt').textContent = dict.stepPrompts[currentStep - 1];
       }
       renderStepBar();
       speakPrompt();
@@ -1151,7 +1178,7 @@
 
       document.getElementById('liveDetails').innerHTML = `
         <div class="detail-item"><span class="detail-key">Skills</span><span class="detail-val">${(flowState.key_skills || []).join(', ') || '--'}</span></div>
-        <div class="detail-item"><span class="detail-key">Best Project</span><span class="detail-val">${flowState.best_project || '--'}</span></div>
+        <div class="detail-item"><span class="detail-key">Recent Work</span><span class="detail-val">${flowState.best_project || '--'}</span></div>
         <div class="detail-item"><span class="detail-key">Reference</span><span class="detail-val">${flowState.reference_contact || '--'}</span></div>
         <div class="detail-item"><span class="detail-key">Voiceprint ID</span><span class="detail-val">${flowState.voiceprint_hash || 'Pending completion'}</span></div>
       `;

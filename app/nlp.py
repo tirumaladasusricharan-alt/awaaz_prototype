@@ -87,8 +87,8 @@ CITY_LIST = [
 STEP_PROMPTS = [
     "Namaste! Main Awaaz hoon. Aapka naam aur aap kya kaam karte hain?",
     "Bahut badiya! Aapko is kaam ka kitne saal ka experience hai aur kin shehron mein kaam kiya hai?",
-    "Aapne ab tak ka sabse bada ya best kaam kahan aur kya kiya hai?",
-    "Kya aap kisi puraane maalik ya thekedaar ka naam ya number bol sakte hain reference ke liye?",
+    "Abhi haal mein aapne sabse achha kaam kis ghar, dukaan ya building mein kiya?",
+    "Pichhli baar aapne kis maalik ya thekedaar ke saath kaam kiya, unka naam bata sakte hain?",
     None,  # Dynamic trade-specific Q&A
     "Shukriya! Aapka verified Awaaz Work Card taiyaar hai.",
 ]
@@ -96,18 +96,18 @@ STEP_PROMPTS = [
 STEP_PROMPTS_BY_LANG: Dict[str, List[Any]] = {
     "hi": STEP_PROMPTS,
     "en": [
-        "Hello! I am Awaaz. Please tell me your full name and the trade or work you do.",
-        "Great! How many years of experience do you have, and which cities have you worked in?",
-        "What is the largest or best project you have completed so far?",
-        "Can you share the name or phone number of a past employer or contractor for reference?",
+        "Hello! I am Awaaz. Please tell me your name and what kind of work you do.",
+        "Great! How many years have you been doing this work, and in which cities?",
+        "Where did you do your best work recently, like a house, shop, or building?",
+        "Who did you work with last—can you tell me that owner's or contractor's name?",
         None,
         "Thank you! Your verified Awaaz Work Card is now ready.",
     ],
     "te": [
         "Namaskaram! Nenu Awaaz. Mee peru mariyu meeru chese pani gurinchi cheppandi.",
-        "Chala manchidi! Meeku ee panilo enni samvatsarala anubhavam undi mariyu ye nagarallo pani chesaru?",
-        "Meeru ippativaraku chesina pedda leda uttama project emiti mariyu ekkada chesaru?",
-        "Reference kosam mee paatha yajamani leda contractor peru leda phone number cheppagalara?",
+        "Chala manchidi! Meeku ee panilo enni samvatsarala anubhavam undi mariyu ye oollalo pani chesaru?",
+        "Meeru ee madhya manchi pani ekkada chesaru—oka illu, shop leda building lo?",
+        "Meeru chivariga ye yajamani leda mestri daggara pani chesaru, vaari peru cheppandi?",
         None,
         "Dhanyavaadalu! Mee verified Awaaz Work Card siddhamga undi.",
     ],
