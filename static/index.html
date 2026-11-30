@@ -757,7 +757,6 @@
             <div class="detail-item"><span class="detail-key">Daily Rate & Availability</span><span class="detail-val">--</span></div>
             <div class="detail-item"><span class="detail-key">Languages</span><span class="detail-val">--</span></div>
             <div class="detail-item"><span class="detail-key">Reference</span><span class="detail-val">--</span></div>
-            <div class="detail-item"><span class="detail-key">Voiceprint ID</span><span class="detail-val">Pending completion</span></div>
           </div>
 
           <div class="trust-box">
@@ -1356,7 +1355,6 @@
         <div class="detail-item"><span class="detail-key">Daily Rate & Availability</span><span class="detail-val">${[flowState.daily_rate, flowState.availability].filter(Boolean).join(' | ') || '--'}</span></div>
         <div class="detail-item"><span class="detail-key">Languages</span><span class="detail-val">${flowState.spoken_languages || '--'}</span></div>
         <div class="detail-item"><span class="detail-key">Reference</span><span class="detail-val">${flowState.reference_contact || '--'}</span></div>
-        <div class="detail-item"><span class="detail-key">Voiceprint ID</span><span class="detail-val">${flowState.voiceprint_hash || 'Pending completion'}</span></div>
       `;
       updateTrustMeter(flowState);
     }
@@ -1377,7 +1375,7 @@
         <div><strong>Verified Skills:</strong> ${(w.key_skills || []).join(', ') || '--'}</div>
         <div><strong>Recent Work:</strong> ${w.best_project || '--'}</div>
         <div><strong>Reference:</strong> ${w.reference_contact || '--'}</div>
-        <div><strong>Trust Score:</strong> ${w.trust_score || 85}/100 | <strong>Voiceprint:</strong> ${w.voiceprint_hash || '--'}</div>
+        <div><strong>Trust Score:</strong> ${w.trust_score || 85}/100 | <strong>Status:</strong> Verified Worker</div>
       `;
       box.style.display = 'block';
     }
@@ -1452,7 +1450,6 @@
           </div>
           <div class="badges">
             ${(w.key_skills || []).map(s => `<span class="badge neutral">${s}</span>`).join('')}
-            <span class="badge">${w.voiceprint_hash}</span>
             <span class="badge verified">e-Shram Ready</span>
           </div>
           <div class="muted" style="margin-bottom: 8px;"><strong>Best Project:</strong> ${w.best_project || 'Verified site work'}</div>
@@ -1473,7 +1470,7 @@
     function copyShareSummary(workerId) {
       const w = allWorkers.find(x => x.id === workerId);
       if (!w) return;
-      const summary = `Awaaz Verified Work Card | ${w.full_name} | ${w.primary_trade} (${w.experience_years} yrs) | Trust Score: ${w.trust_score}/100 | Locations: ${(w.locations || []).join(', ')} | ID: ${w.voiceprint_hash}`;
+      const summary = `Awaaz Verified Work Card | ${w.full_name} | ${w.primary_trade} (${w.experience_years} yrs) | Trust Score: ${w.trust_score}/100 | Locations: ${(w.locations || []).join(', ')}`;
       if (navigator.clipboard) {
         navigator.clipboard.writeText(summary);
       }
