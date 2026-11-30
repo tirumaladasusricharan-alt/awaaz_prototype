@@ -1458,8 +1458,7 @@
         document.getElementById('micBtn').classList.remove('listening');
         const captured = document.getElementById('transcriptInput').value.trim();
         if (captured) {
-          document.getElementById('micStatus').textContent = 'Voice captured. Advancing automatically...';
-          submitStep();
+          document.getElementById('micStatus').textContent = 'Voice captured. Finish your sentence or click Submit Step.';
         } else {
           document.getElementById('micStatus').textContent = I18N[currentLang].micIdle;
         }
