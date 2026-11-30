@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awaaz — Your Voice Is Your Resume</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --accent: #f97316;
+      --accent-glow: rgba(249, 115, 22, 0.35);
+      --green: #10b981;
+      --blue: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .app { max-width: 960px; margin: 0 auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; padding-bottom: 16px;
+      border-bottom: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      display: grid; place-items: center; font-weight: 800; font-size: 20px;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .brand h1 { font-size: 20px; letter-spacing: 0.3px; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .pill {
+      font-size: 12px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    }
+    .card h2 { font-size: 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .step-bar {
+      display: flex; gap: 6px; margin-bottom: 14px;
+    }
+    .step-dot {
+      flex: 1; height: 6px; border-radius: 999px; background: var(--surface-2);
+    }
+    .step-dot.done { background: var(--green); }
+    .step-dot.active { background: var(--accent); }
+    .prompt-box {
+      background: var(--surface-2); border-left: 4px solid var(--accent);
+      padding: 14px; border-radius: 10px; margin-bottom: 14px;
+      font-size: 15px; line-height: 1.5;
+    }
+    .mic-area {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      padding: 16px 0;
+    }
+    .mic-btn {
+      width: 82px; height: 82px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #f97316, #ea580c); color: #fff;
+      font-size: 30px; cursor: pointer; box-shadow: 0 0 0 0 var(--accent-glow);
+      transition: transform 0.15s;
+    }
+    .mic-btn.listening {
+      animation: pulse 1.3s infinite;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { box-shadow: 0 0 0 22px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    canvas#wave {
+      width: 100%; height: 48px; background: #0b1220; border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    textarea, input, select {
+      width: 100%; background: #0b1220; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      font-size: 14px; font-family: inherit;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+    .btn {
+      background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 16px; font-weight: 600; cursor: pointer; font-size: 14px;
+    }
+    .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn.whatsapp { background: #16a34a; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .badge {
+      background: rgba(56, 189, 248, 0.14); color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      animation: pop 0.25s ease-out;
+    }
+    .badge.green {
+      background: rgba(16, 185, 129, 0.14); color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    @keyframes pop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .worker-card {
+      background: linear-gradient(145deg, #1e293b, #162032);
+      border: 1px solid rgba(249, 115, 22, 0.35); border-radius: 16px; padding: 16px;
+      margin-bottom: 14px;
+    }
+    .score-box {
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
+      padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 14px;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .preset-btn {
+      font-size: 12px; padding: 6px 10px; border-radius: 8px;
+      background: var(--surface-2); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.3);
+      cursor: pointer;
+    }
+    .toggle-label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .toggle-label input { width: auto; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">अ</div>
+        <div>
+          <h1>Awaaz — Voice Identity for Bharat</h1>
+          <p>Turn spoken skill into a verified, portable digital work card</p>
+        </div>
+      </div>
+      <div class="pill" id="aiModeBadge">Loading engine...</div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('onboard', this)">1. Voice Onboarding</button>
+      <button class="tab-btn" onclick="switchTab('cards', this)">2. Verified Work Cards</button>
+      <button class="tab-btn" onclick="switchTab('jobs', this)">3. Smart Job Matching</button>
+    </div>
+
+    <!-- TAB 1: VOICE ONBOARDING -->
+    <section id="tab-onboard" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>🎙️ 6-Step Vernacular Voice Interview</h2>
+          <div class="step-bar" id="stepBar"></div>
+          <div class="prompt-box" id="assistantPrompt">
+            Namaste! Main Awaaz hoon. Aapka naam aur aap kya kaam karte hain?
+          </div>
+
+          <div class="mic-area">
+            <button class="mic-btn" id="micBtn" title="Tap to speak (hi-IN)">🎙️</button>
+            <span class="muted" id="micStatus">Tap mic to speak in Hindi/Hinglish, or use presets below</span>
+            <canvas id="wave" width="460" height="48"></canvas>
+          </div>
+
+          <textarea id="transcriptInput" rows="3" placeholder="Spoken Hinglish transcript appears here (or type/click a preset)..."></textarea>
+
+          <div class="row">
+            <button class="btn" id="sendBtn" onclick="submitStep()">Submit Step →</button>
+            <button class="btn secondary" onclick="speakPrompt()">🔊 Listen Hindi</button>
+            <button class="btn secondary" onclick="resetFlow()">↺ Restart</button>
+          </div>
+
+          <div class="row" style="margin-top: 12px;">
+            <label class="toggle-label"><input type="checkbox" id="simNoise" /> Simulate Construction Noise</label>
+            <label class="toggle-label"><input type="checkbox" id="simLowConf" /> Simulate Low-Confidence Accent</label>
+          </div>
+
+          <div style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;">
+            <div class="muted" style="margin-bottom: 6px;">Judge Quick-Test Presets (No Mic Needed):</div>
+            <div class="row">
+              <button class="preset-btn" onclick="fillPreset('ramesh')">Preset: Ramesh (Tile Mason)</button>
+              <button class="preset-btn" onclick="fillPreset('sunita')">Preset: Sunita (Home Chef)</button>
+              <button class="preset-btn" onclick="runFullDemo()">⚡ Auto-Run Full 6-Step Demo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🪪 Live Extracted Work Identity</h2>
+          <p class="muted" style="margin-bottom: 10px;">Entities extracted in real time from spoken Hinglish:</p>
+          <div class="badges" id="liveBadges">
+            <span class="badge">Waiting for Step 1...</span>
+          </div>
+          <div id="liveDetails" style="margin-top: 16px; font-size: 13px; line-height: 1.65; color: var(--muted);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WORK CARDS & REVIEWS -->
+    <section id="tab-cards" class="panel">
+      <div class="card">
+        <h2>🪪 Verified Awaaz Digital Work Cards</h2>
+        <div id="workersList"></div>
+      </div>
+      <div class="card">
+        <h2>🗣️ Add Employer Voice Review</h2>
+        <div class="row">
+          <select id="reviewWorkerSelect"></select>
+          <input id="reviewerName" placeholder="Employer / Client Name (e.g. Rajesh Gupta)" />
+          <select id="reviewRating">
+            <option value="5">5 ★ — Excellent</option>
+            <option value="4">4 ★ — Good</option>
+            <option value="3">3 ★ — Average</option>
+          </select>
+        </div>
+        <textarea id="reviewComment" rows="2" style="margin-top: 10px;" placeholder="Dictate or type review (e.g. Time par aaye aur bathroom tile bilkul perfect lagaya)..."></textarea>
+        <div class="row">
+          <button class="btn" onclick="submitReview()">Submit Voice Review</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SMART JOB MATCHING -->
+    <section id="tab-jobs" class="panel">
+      <div class="card">
+        <h2>📍 Smart Job Matching by Verified Trade & City</h2>
+        <div class="row" style="margin-bottom: 14px;">
+          <select id="jobWorkerSelect" onchange="loadJobs()"></select>
+        </div>
+        <div id="jobsList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    let flowState = {};
+    let silenceTimer = null;
+    let recognition = null;
+    let isListening = false;
+
+    const PRESETS = {
+      ramesh: [
+        "Mera naam Ramesh Mistri hai, main tile aur Italian marble fitting ka kaam karta hoon.",
+        "Mujhe 15 saal ka experience hai, Gurgaon aur Noida mein kaam kiya hai.",
+        "DLF Phase 3 mein 4 flats ka poora Italian marble aur bathroom tile fitting kiya.",
+        "Suresh Contractor, 9811044210",
+        "Heavy granite aur kitchen counter ke liye epoxy chemical adhesive lagate hain."
+      ],
+      sunita: [
+        "Mera naam Sunita Devi hai, main gharelu khana aur tiffin cook ka kaam karti hoon.",
+        "9 saal se Indiranagar aur Koramangala Bengaluru mein kaam kar rahi hoon.",
+        "12 working professionals ke liye daily fresh tiffin service chalaya.",
+        "Meera Sharma, 9900122318",
+        "Roz fresh sabzi dhokar kam tel aur saaf hygiene ke saath banati hoon."
+      ]
+    };
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+      if (name === 'cards') loadWorkers();
+      if (name === 'jobs') loadWorkers().then(loadJobs);
+    }
+
+    function renderStepBar() {
+      const bar = document.getElementById('stepBar');
+      bar.innerHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        const d = document.createElement('div');
+        d.className = 'step-dot ' + (i < currentStep ? 'done' : i === currentStep ? 'active' : '');
+        bar.appendChild(d);
+      }
+    }
+
+    function drawIdleWave() {
+      const c = document.getElementById('wave');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = isListening ? '#f97316' : '#334155';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const t = Date.now() / 160;
+      for (let x = 0; x < c.width; x += 4) {
+        const amp = isListening ? (Math.sin(x * 0.05 + t) * 14 + Math.random() * 6) : Math.sin(x * 0.03) * 3;
+        const y = c.height / 2 + amp;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      requestAnimationFrame(drawIdleWave);
+    }
+
+    function speakPrompt() {
+      if (!('speechSynthesis' in window)) return;
+      const text = document.getElementById('assistantPrompt').textContent;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'hi-IN';
+      u.rate = 0.95;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }
+
+    function resetFlow() {
+      currentStep = 1;
+      flowState = {};
+      document.getElementById('assistantPrompt').textContent = "Namaste! Main Awaaz hoon. Aapka naam aur aap kya kaam karte hain?";
+      document.getElementById('transcriptInput').value = '';
+      document.getElementById('liveBadges').innerHTML = '<span class="badge">Waiting for Step 1...</span>';
+      document.getElementById('liveDetails').innerHTML = '';
+      renderStepBar();
+    }
+
+    function fillPreset(who) {
+      const list = PRESETS[who];
+      const idx = Math.min(currentStep - 1, list.length - 1);
+      document.getElementById('transcriptInput').value = list[idx];
+    }
+
+    async function runFullDemo() {
+      resetFlow();
+      for (let i = 0; i < PRESETS.ramesh.length; i++) {
+        document.getElementById('transcriptInput').value = PRESETS.ramesh[i];
+        await submitStep();
+        await new Promise(r => setTimeout(r, 250));
+      }
+    }
+
+    async function submitStep() {
+      const transcript = document.getElementById('transcriptInput').value.trim();
+      if (!transcript || currentStep > 5) return;
+      clearTimeout(silenceTimer);
+      const res = await fetch('/api/onboard', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          step: currentStep,
+          transcript,
+          state: flowState,
+          simulate_noise: document.getElementById('simNoise').checked,
+          simulate_low_confidence: document.getElementById('simLowConf').checked
+        })
+      });
+      const data = await res.json();
+      document.getElementById('assistantPrompt').textContent = data.assistant_prompt;
+      document.getElementById('simNoise').checked = false;
+      document.getElementById('simLowConf').checked = false;
+
+      if (data.status === 'retry' || data.status === 'confirm') {
+        speakPrompt();
+        return;
+      }
+
+      flowState = data.state;
+      currentStep = data.step;
+      document.getElementById('transcriptInput').value = '';
+      renderStepBar();
+      renderLiveState();
+
+      if (data.status === 'completed') {
+        loadWorkers();
+        speakPrompt();
+      } else {
+        silenceTimer = setTimeout(() => {
+          document.getElementById('micStatus').textContent = "Aap sun rahe hain na? Apne kaam ke baare mein batayein, ghabraiye mat.";
+        }, 4000);
+      }
+    }
+
+    function renderLiveState() {
+      const badges = [];
+      if (flowState.full_name) badges.push(`<span class="badge">${flowState.full_name}</span>`);
+      if (flowState.primary_trade) badges.push(`<span class="badge">${flowState.primary_trade}</span>`);
+      if (flowState.experience_years) badges.push(`<span class="badge">${flowState.experience_years} Years Exp</span>`);
+      if (flowState.locations) badges.push(`<span class="badge">${flowState.locations.join(', ')}</span>`);
+      if (flowState.qa_verified) badges.push(`<span class="badge green">✓ Trade Q&A Verified</span>`);
+      if (flowState.trust_score) badges.push(`<span class="badge green">Trust Score: ${flowState.trust_score}/100</span>`);
+      document.getElementById('liveBadges').innerHTML = badges.join('');
+
+      document.getElementById('liveDetails').innerHTML = `
+        <div><strong>Skills:</strong> ${(flowState.key_skills || []).join(', ') || '—'}</div>
+        <div><strong>Best Project:</strong> ${flowState.best_project || '—'}</div>
+        <div><strong>Reference:</strong> ${flowState.reference_contact || '—'}</div>
+        <div><strong>Voiceprint Hash:</strong> ${flowState.voiceprint_hash || 'Pending completion'}</div>
+      `;
+    }
+
+    async function loadWorkers() {
+      const res = await fetch('/api/workers');
+      const data = await res.json();
+      const container = document.getElementById('workersList');
+      const revSel = document.getElementById('reviewWorkerSelect');
+      const jobSel = document.getElementById('jobWorkerSelect');
+      const prevJobVal = jobSel.value;
+
+      revSel.innerHTML = '';
+      jobSel.innerHTML = '';
+      container.innerHTML = data.workers.map(w => {
+        revSel.innerHTML += `<option value="${w.id}">${w.full_name} (${w.primary_trade})</option>`;
+        jobSel.innerHTML += `<option value="${w.id}">${w.full_name} — ${w.primary_trade}</option>`;
+        const waText = encodeURIComponent(`Namaste! Mera verified Awaaz Work Card dekhein: ${w.full_name} (${w.primary_trade}, ${w.experience_years} yrs exp, Trust Score ${w.trust_score}/100).`);
+        const reviewsHtml = (w.reviews || []).map(r => `<div class="muted" style="margin-top:6px;">★${r.rating} <strong>${r.reviewer_name}</strong>: "${r.comment}"</div>`).join('');
+        return `
+          <div class="worker-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <strong style="font-size:17px;">${w.full_name}</strong>
+                <div class="muted">${w.primary_trade} • ${w.experience_years} yrs • ${w.locations.join(', ')}</div>
+              </div>
+              <div class="score-box">Trust ${w.trust_score}/100</div>
+            </div>
+            <div class="badges" style="margin-top:8px;">
+              ${w.key_skills.map(s => `<span class="badge">${s}</span>`).join('')}
+              ${w.qa_verified ? '<span class="badge green">✓ Trade Verified</span>' : ''}
+              <span class="badge green">Voiceprint: ${w.voiceprint_hash}</span>
+            </div>
+            <p class="muted" style="margin-top:10px;"><strong>Best Work:</strong> ${w.best_project || '—'}</p>
+            <div class="row" style="margin-top:10px;">
+              <a class="btn whatsapp" style="text-decoration:none;" target="_blank" href="https://wa.me/?text=${waText}">Share on WhatsApp</a>
+              <button class="btn secondary" onclick="playBio('${(w.voice_bio || '').replace(/'/g, '')}')">🔊 Play Voice Bio</button>
+            </div>
+            ${reviewsHtml ? `<div style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px;">${reviewsHtml}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      if (prevJobVal) jobSel.value = prevJobVal;
+    }
+
+    function playBio(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'hi-IN';
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }
+
+    async function submitReview() {
+      const worker_id = parseInt(document.getElementById('reviewWorkerSelect').value, 10);
+      const reviewer_name = document.getElementById('reviewerName').value.trim();
+      const rating = parseInt(document.getElementById('reviewRating').value, 10);
+      const comment = document.getElementById('reviewComment').value.trim();
+      if (!reviewer_name || !comment) return;
+      await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ worker_id, reviewer_name, rating, comment })
+      });
+      document.getElementById('reviewerName').value = '';
+      document.getElementById('reviewComment').value = '';
+      loadWorkers();
+    }
+
+    async function loadJobs() {
+      const workerId = document.getElementById('jobWorkerSelect').value;
+      const res = await fetch('/api/jobs' + (workerId ? `?worker_id=${workerId}` : ''));
+      const data = await res.json();
+      document.getElementById('jobsList').innerHTML = data.jobs.map(j => `
+        <div class="worker-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <strong>${j.title}</strong>
+              <div class="muted">${j.employer_name} • ${j.city} • ${j.pay_range}</div>
+            </div>
+            <div class="score-box">${j.match_score}% Match</div>
+          </div>
+          <p class="muted" style="margin-top:8px;">${j.description}</p>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn ${j.applied ? 'secondary' : ''}" ${j.applied ? 'disabled' : ''} onclick="applyJob(${j.id})">
+              ${j.applied ? '✓ Awaaz Card Shared' : 'Apply with Awaaz Card'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function applyJob(jobId) {
+      const worker_id = parseInt(document.getElementById('jobWorkerSelect').value, 10);
+      await fetch(`/api/jobs/${jobId}/apply`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ worker_id })
+      });
+      loadJobs();
+    }
+
+    document.getElementById('micBtn').addEventListener('click', () => {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        document.getElementById('micStatus').textContent = 'Web Speech API unavailable in this browser — use Presets or type below.';
+        return;
+      }
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+      recognition = new SpeechRec();
+      recognition.lang = 'hi-IN';
+      recognition.interimResults = true;
+      recognition.onstart = () => {
+        isListening = true;
+        document.getElementById('micBtn').classList.add('listening');
+        document.getElementById('micStatus').textContent = 'Listening in Hindi / Hinglish...';
+      };
+      recognition.onresult = (e) => {
+        const text = Array.from(e.results).map(r => r[0].transcript).join(' ');
+        document.getElementById('transcriptInput').value = text;
+      };
+      recognition.onend = () => {
+        isListening = false;
+        document.getElementById('micBtn').classList.remove('listening');
+        document.getElementById('micStatus').textContent = 'Captured! Review or tap Submit Step.';
+      };
+      recognition.start();
+    });
+
+    fetch('/health').then(r => r.json()).then(d => {
+      document.getElementById('aiModeBadge').textContent = `Engine: ${d.ai_mode}`;
+    });
+    renderStepBar();
+    drawIdleWave();
+  </script>
+</body>
+</html>

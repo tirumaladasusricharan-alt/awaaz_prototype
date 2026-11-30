@@ -1,0 +1,14 @@
+services:
+  awaaz:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - AWAAZ_DB_PATH=/app/data/awaaz.db
+    volumes:
+      - awaaz_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  awaaz_data:
